@@ -765,7 +765,7 @@ function useFallbackData() {
         showImage: "show1.jpg",
         showName: "PALM ANGELS × JBL, ROMEO HUNTE, KENNCEPTUAL, DANIEL\'S LEATHER, AEEX SPECIAL PRESENTATION, AKOMI SHOWROOM — FEB 11–15, 2027",
         showDesc: "The latest collection showcasing innovative design and craftsmanship",
-        showDate: "09.12.2025",
+        showDate: "02.11.2027",
         showTime: "TBD",
         showLocation: "New York, NY"
       },
