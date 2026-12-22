@@ -787,7 +787,7 @@ function useFallbackData() {
           projectName: "PALM ANGELS × JBL — Thu Feb 11, 2027 · TBD",
           projectText: "Thu Feb 11, 2027 · TBD — Palm Angels brings its Italian luxury-meets-streetwear world to JBL SoHo for opening night of Alexander Evans Experience's February week. Fashion and sound share one room: the FW27 collection presented inside the store, built to be seen, heard, and felt. Presented by Alexander Evans Experience.",
           projectVideo: "",
-          projectImages: ["/shows/palm-angels.jpg"],
+          projectImages: ["/shows/palm-angels.jpg","/shows/palm-extra-1.jpg","/shows/palm-extra-2.jpg","/shows/palm-extra-3.jpg"],
           projectActive: true
         },
         {
