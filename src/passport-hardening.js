@@ -134,3 +134,4 @@ function initBrowser() {
   new MutationObserver(enhance).observe(document.documentElement, { childList: true, subtree: true });
 }
 initBrowser();
+export const isDuplicate = (seen, sid) => !!sid && (seen || []).includes(sid);
