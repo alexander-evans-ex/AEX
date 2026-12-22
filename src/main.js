@@ -796,7 +796,7 @@ function useFallbackData() {
           projectName: "ROMEO HUNTE — Fri Feb 12, 2027 · TBD",
           projectText: "Fri Feb 12, 2027 · TBD — Romeo Hunte is a New York designer known for sharp tailoring with a street edge — structured silhouettes, bold proportions, and pieces made to move through the city. Alexander Evans Experience presents Romeo Hunte at New York Fashion Week, February 2027.",
           projectVideo: "",
-          projectImages: ["/shows/romeo-hunte.jpg"],
+          projectImages: ["/shows/romeo-hunte.jpg","/shows/romeo-extra-1.jpg","/shows/romeo-extra-2.jpg","/shows/romeo-extra-3.jpg"],
           projectActive: true
         },
         {
