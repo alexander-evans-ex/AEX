@@ -784,7 +784,7 @@ function useFallbackData() {
         {
           projectId: "proj_001",
           projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_1.webp",
-          projectName: "PALM ANGELS × JBL",
+          projectName: "PALM ANGELS × JBL — Thu Feb 11, 2027 · Doors 7:00 PM · Runway 8:30 PM",
           projectText: "Innovative design project showcasing modern aesthetics",
           projectVideo: "https://example.com/project1.mp4",
           projectImages: ["proj1_img1.jpg", "proj1_img2.jpg"],
@@ -793,7 +793,7 @@ function useFallbackData() {
         {
           projectId: "proj_002",
           projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_2.jpg",
-          projectName: "ROMEO HUNTE",
+          projectName: "ROMEO HUNTE — Fri Feb 12, 2027 · Doors 7:00 PM · Runway 8:30 PM",
           projectText: "A collaborative project focusing on sustainable design practices",
           projectVideo: "https://example.com/project2.mp4",
           projectImages: ["proj2_img1.jpg", "proj2_img2.jpg"],
@@ -802,7 +802,7 @@ function useFallbackData() {
         {
           projectId: "proj_003",
           projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_3.webp",
-          projectName: "KENNCEPTUAL",
+          projectName: "KENNCEPTUAL — Sat Feb 13, 2027 · Doors 7:00 PM · Runway 8:30 PM",
           projectText: "An architectural project blending modern aesthetics with traditional elements",
           projectVideo: "https://example.com/project3.mp4",
           projectImages: ["proj3_img1.jpg", "proj3_img2.jpg"],
@@ -811,7 +811,7 @@ function useFallbackData() {
         {
           projectId: "proj_004",
           projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_4.webp",
-          projectName: "DANIEL\'S LEATHER",
+          projectName: "DANIEL\'S LEATHER AYNILAL — Sun Feb 14, 2027 · Doors 7:00 PM · Runway 8:30 PM",
           projectText: "A digital design project exploring interactive user experiences",
           projectVideo: "https://example.com/project4.mp4",
           projectImages: ["proj4_img1.jpg", "proj4_img2.jpg"],
@@ -820,7 +820,7 @@ function useFallbackData() {
         {
           projectId: "proj_005",
           projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_5.webp",
-          projectName: "AEEX SPECIAL PRESENTATION",
+          projectName: "AEEX SPECIAL PRESENTATION — Mon Feb 15, 2027 · Time TBA",
           projectText: "A furniture design project emphasizing ergonomics and functionality",
           projectVideo: "https://example.com/project5.mp4",
           projectImages: ["proj5_img1.jpg", "proj5_img2.jpg"],
@@ -829,7 +829,7 @@ function useFallbackData() {
         {
           projectId: "proj_006",
           projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_6.webp",
-          projectName: "AKOMI SHOWROOM — FEB 11–15, 2027",
+          projectName: "AKOMI SHOWROOM — Thu Feb 11 + Fri Feb 12, 2027 · 11 AM–7 PM",
           projectText: "An experimental design project exploring new materials and techniques",
           projectVideo: "https://example.com/project6.mp4",
           projectImages: ["proj6_img1.jpg", "proj6_img2.jpg"],
