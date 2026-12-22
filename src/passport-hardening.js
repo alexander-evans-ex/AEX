@@ -124,7 +124,7 @@ function initBrowser() {
         if (!out.ok) throw new Error(out.error || ('HTTP ' + res.status));
         if (sid) sessionStorage.setItem('aex_passport_submitted', sid);
         const status = out.duplicate ? 'Duplicate - already recorded for this payment session' : (out.status || payload.status);
-        note.textContent = 'TEST registration recorded. Status: ' + status + '. Payment verified: ' + (out.paymentVerified ? 'yes' : 'no') + '. Confirmation email: ' + (out.emailStatus || 'see Sheet EmailStatus') + '. Row: ' + (out.row || 'see Sheet') + '.';
+        note.textContent = 'TEST registration recorded. Status: ' + status + '. Payment verified: ' + (out.paymentVerified ? 'yes' : 'no') + '. Confirmation email: ' + (out.emailStatus || 'see Sheet EmailStatus') + '. Row: ' + (out.row || 'see Sheet') + '. Verification: ' + (out.verificationNote || out.note || 'see Sheet VerificationNotes') + '.';
       } catch (err) {
         note.textContent = 'Could not submit: ' + err.message + '. Your entries are kept - correct the problem and submit again.';
       } finally { if (btn) btn.disabled = false; }
