@@ -98,7 +98,7 @@ function initBrowser() {
     const note = document.createElement('p');
     note.id = 'passport-hardening-note'; note.setAttribute('role', 'status');
     note.textContent = sid ? 'TEST mode: payment return received. Complete the form with the same email used at checkout; payment is verified server-side before any Paid status.' : 'TEST mode: no payment session yet. Register/pay first, or submit now and this will be recorded as Application Incomplete (never Paid).';
-    form.prepend(note);
+    if (!form.querySelector('[name="email"]')) { const wrap = document.createElement('div'); wrap.innerHTML = '<label>Email (same as checkout) <input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>'; const first = form.querySelector('[name="fullName"]'); if (first && first.closest('div')) first.closest('div').before(wrap); else form.prepend(wrap); if (email) wrap.querySelector('input').value = email; } form.prepend(note);
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); event.stopImmediatePropagation();
       const data = Object.fromEntries(new FormData(form).entries());
