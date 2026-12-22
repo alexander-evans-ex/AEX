@@ -993,9 +993,7 @@ video::-webkit-media-controls-fullscreen-button {
 
 #shows-image {
     width: 100%;
-    height: 200px;
-    object-fit: cover;
-    object-position: 10% 20%;
+    height: auto; object-fit: contain; object-position: center;
     border-radius: 8px;
     margin-top: 0.5rem;
     /* filter: saturate(0); */
