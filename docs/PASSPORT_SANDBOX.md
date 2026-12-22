@@ -1,59 +1,38 @@
-# Passport hardening — sandbox only (do not merge to live without Eddy review)
+# Passport hardening - sandbox only (PR #2, do not merge)
 
-Sandbox Payment Link: https://buy.stripe.com/test_aFa6oJ6XS4464Rv4PG0ZW00
-No live Stripe, no secrets in chat/GitHub, shipping/refund policy still pending.
+Preview: https://aex-git-passport-hardenin-0a83b6-alexanderevansexpcoms-projects.vercel.app/#passport
+Sandbox Payment Link (preview Register, hostname-aware so live is unchanged):
+https://buy.stripe.com/test_00w4gBcic8km6ZDfuk0ZW01
+redirecting to the preview with ?session_id={CHECKOUT_SESSION_ID}#passport.
 
-## What this branch does
-- `src/passport-hardening.js`: captures `session_id` + email on the Stripe return,
-  removes `session_id` from the visible URL, adds an email field + hidden
-  `session_id` to the existing `#passport-form` (design preserved), prefills the
-  payment-link email, blocks duplicate submits on the device, and posts to
-  `window.AEX_PASSPORT_ENDPOINT` when Eddy sets it after deploying Apps Script.
-- `passport-apps-script.gs`: verifies the Checkout Session server-side with the
-  test secret key, rejects live keys/sessions, is idempotent by `session_id`
-  (duplicate = no second row/email), records statuses Paid / Application
-  Incomplete / Processing / Ready for Pickup / Shipped / Completed, supports
-  incomplete-application recovery by email+session, strips passport-number/DOB/
-  SSN/card fields, and sends send-only confirmation/status email via Resend.
-- `tests/passport-hardening.test.mjs`: fictional-data tests (success, declined/
-  unpaid, abandoned/expired, duplicate, live rejection, privacy stripping).
-  Run: `node --test tests/passport-hardening.test.mjs`
+## Wiring
+- `src/passport-hardening.js` sets `window.AEX_PASSPORT_ENDPOINT` on sandbox
+  hostnames only to the existing AEXDBSEND Apps Script web app deployment
+  AKfycbz6Ya-bFI_p1nxqLjXs9FdjtHBfho1BgZT2rQLItPXRCdOQV-8xoKca4GRVPmC9jnyAyw (v20).
+- Root cause of 'Valid email is required': the old fall-through submit handler
+  dropped the form email, the Stripe session id and the photo. The sandbox
+  handler now intercepts submit and posts a flat payload with the exact
+  `email` key (plus aliases), `type: passport`, session_id, TEST-prefixed
+  name, `testMode: true`, and the photo as base64 for Drive upload.
+- No session (unpaid) => status `Application Incomplete`, never Paid.
+  With a session the browser claims only `Pending verification`; the server
+  verifies paid + $100 USD + sandbox + email match before Paid. Without
+  Script Property `STRIPE_TEST_SECRET_KEY` the server records pending
+  verification, never Paid. Duplicate session_id is blocked on device and
+  server-side for verified rows. Incomplete submits list the missing items
+  and retain all entered fields for recovery. Declined cards stay in Stripe
+  Checkout and create no Paid record.
+- TEST data: names are TEST-prefixed, `testMode` is recorded, and the payload
+  requests `PassportRegistrations_TEST`. Verify rows in the Sheet and
+  confirmation send state in the `EmailStatus` column / execution logs only;
+  do not open a personal inbox. Never mix TEST rows with production.
 
-## Eddy manual step 1 — Stripe redirect (Dashboard, sandbox/test mode)
-1. Stripe Dashboard > toggle Test mode ON (sandbox) > Product catalog / Payment Links.
-2. Open the payment link for `test_aFa6oJ6XS4464Rv4PG0ZW00` > Edit (… menu).
-3. Under "After payment" choose "Redirect customers to your website" and set:
-   `https://YOUR-SITE/passport?session_id={CHECKOUT_SESSION_ID}`
-   (keep the literal `{CHECKOUT_SESSION_ID}` placeholder; replace only YOUR-SITE
-   and the path if the passport page path differs). Save.
-4. Do not switch to live mode and do not create a live link for this test.
+## Eddy step (one at a time)
+1. In Apps Script project AEXDBSEND > Project Settings > Script Properties,
+   add `STRIPE_TEST_SECRET_KEY` with the Stripe sandbox secret key value
+   (never in GitHub/chat). Then retest the preview paid journey; only then
+   can a paid TEST row become Paid and confirmation email be verified.
+   `RESEND_API_KEY` is likewise required for email sending if absent.
 
-## Eddy manual step 2 — Apps Script secret (never chat/GitHub)
-1. Open the Apps Script project bound to the orders Sheet; paste
-   `passport-apps-script.gs` as a new script file.
-2. Project Settings (gear) > Script Properties > Add script property:
-   `STRIPE_TEST_SECRET_KEY` = your Stripe test secret/restricted key (`sk_test_`/`rk_test_`),
-   copied by you directly from Stripe Dashboard (test mode) > Developers > API keys.
-3. Deploy > New deployment > Web app > Execute as: Me; access as required for the
-   site form. Copy the Web App URL and set it in the site as
-   `window.AEX_PASSPORT_ENDPOINT = '<web app url>'` before the module loads
-   (or hand the URL — not any key — back for a follow-up commit).
-
-## Eddy manual step 3 — Resend (send-only business email)
-1. Resend > verify the sending domain (DNS records Resend shows you).
-2. Resend > API Keys > create a sending-only key.
-3. Add Script Properties yourself: `RESEND_API_KEY` (that key),
-   `RESEND_FROM` (e.g. `AEX <no-reply@your-domain>`), `BUSINESS_EMAIL`
-   (business inbox that receives a copy), `PASSPORT_RECOVERY_URL`
-   (e.g. `https://YOUR-SITE/passport`). Never paste keys in chat/GitHub.
-   Until these exist, confirmations are recorded as pending_configuration.
-
-## Sandbox test checklist (fictional data only)
-- Success: card 4242 4242 4242 4242, any future expiry/CVC, test@example.com.
-  Expect redirect with session_id, form prefilled, server-verified row = Paid,
-  one confirmation email.
-- Declined: card 4000 0000 0000 0002. Expect no Paid row (unpaid/Application Incomplete).
-- Abandoned: start checkout, close/expire it. Expect abandoned/Application Incomplete, recoverable.
-- Duplicate: resubmit/refresh the same session. Expect duplicate=true, one row, one email.
-- Status flow: in Apps Script run setOrderStatus('cs_test_...','Processing'), then
-  Ready for Pickup / Shipped / Completed; customer gets a status email each time.
+No merge, no live payment link change, no extra permissions, design preserved.
+Run tests: `node --test tests/passport-hardening.test.mjs`
