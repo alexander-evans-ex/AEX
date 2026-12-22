@@ -762,9 +762,9 @@ function useFallbackData() {
                 {
         showId: "show_001",
         showActive: true,
-        showImage: "/shows/palm-angels.jpg",
+        showImage: "/shows/departures-board.jpg",
         showName: "PALM ANGELS × JBL, ROMEO HUNTE, KENNCEPTUAL, DANIEL\'S LEATHER, AEEX SPECIAL PRESENTATION, AKOMI SHOWROOM — FEB 11–15, 2027",
-        showDesc: "The latest collection showcasing innovative design and craftsmanship",
+        showDesc: "Five nights of fashion in New York — February 11–15, 2027.",
         showDate: "02.11.2027",
         showTime: "TBD",
         showLocation: "New York, NY"
