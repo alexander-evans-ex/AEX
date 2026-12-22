@@ -762,7 +762,7 @@ function useFallbackData() {
                 {
         showId: "show_001",
         showActive: true,
-        showImage: "show1.jpg",
+        showImage: "/shows/palm-angels.jpg",
         showName: "PALM ANGELS × JBL, ROMEO HUNTE, KENNCEPTUAL, DANIEL\'S LEATHER, AEEX SPECIAL PRESENTATION, AKOMI SHOWROOM — FEB 11–15, 2027",
         showDesc: "The latest collection showcasing innovative design and craftsmanship",
         showDate: "02.11.2027",
@@ -783,7 +783,7 @@ function useFallbackData() {
           projects: [
         {
           projectId: "proj_001",
-          projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_1.webp",
+          projectImage: "/shows/palm-angels.jpg",
           projectName: "PALM ANGELS × JBL — Thu Feb 11, 2027 · TBD",
           projectText: "Innovative design project showcasing modern aesthetics",
           projectVideo: "https://example.com/project1.mp4",
@@ -801,7 +801,7 @@ function useFallbackData() {
         },
         {
           projectId: "proj_003",
-          projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_3.webp",
+          projectImage: "/shows/kennceptual.jpg",
           projectName: "KENNCEPTUAL — Sat Feb 13, 2027 · TBD",
           projectText: "An architectural project blending modern aesthetics with traditional elements",
           projectVideo: "https://example.com/project3.mp4",
@@ -810,7 +810,7 @@ function useFallbackData() {
         },
         {
           projectId: "proj_004",
-          projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_4.webp",
+          projectImage: "/shows/04-daniels-leather-aynilal.jpg",
           projectName: "DANIEL\'S LEATHER AYNILAL — Sun Feb 14, 2027 · TBD",
           projectText: "A digital design project exploring interactive user experiences",
           projectVideo: "https://example.com/project4.mp4",
@@ -819,7 +819,7 @@ function useFallbackData() {
         },
         {
           projectId: "proj_005",
-          projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_5.webp",
+          projectImage: "/shows/05-aeex-special-presentation.jpg",
           projectName: "AEEX SPECIAL PRESENTATION — Mon Feb 15, 2027 · TBD",
           projectText: "A furniture design project emphasizing ergonomics and functionality",
           projectVideo: "https://example.com/project5.mp4",
@@ -828,7 +828,7 @@ function useFallbackData() {
         },
         {
           projectId: "proj_006",
-          projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_6.webp",
+          projectImage: "/shows/06-akomi-showroom.jpg",
           projectName: "AKOMI SHOWROOM — Thu Feb 11 + Fri Feb 12, 2027 · TBD",
           projectText: "An experimental design project exploring new materials and techniques",
           projectVideo: "https://example.com/project6.mp4",
