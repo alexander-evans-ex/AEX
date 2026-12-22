@@ -823,7 +823,7 @@ function useFallbackData() {
           projectName: "AEEX SPECIAL PRESENTATION — Mon Feb 15, 2027 · TBD",
           projectText: "Mon Feb 15, 2027 · TBD — Alexander Evans Experience closes February week with a special presentation at The Ivory on Park, Brooklyn — fashion, culture, and community in one room. Details to be announced.",
           projectVideo: "",
-          projectImages: ["/shows/05-aeex-special-presentation.jpg"],
+          projectImages: ["/shows/05-aeex-special-presentation.jpg", "/shows/aeex-extra-1.jpg", "/shows/aeex-extra-2.jpg", "/shows/aeex-extra-3.jpg"],
           projectActive: true
         },
         {
