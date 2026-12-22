@@ -94,7 +94,7 @@ function initBrowser() {
     document.querySelectorAll('a[href*="buy.stripe.com"]').forEach((a) => { a.href = paymentLinkWithEmail(email); });
     const form = document.querySelector('#passport-form');
     if (!form || form.dataset.hardened) return;
-    form.dataset.hardened = '1';
+    form.dataset.hardened = '1'; form.noValidate = true;
     const note = document.createElement('p');
     note.id = 'passport-hardening-note'; note.setAttribute('role', 'status');
     note.textContent = sid ? 'TEST mode: payment return received. Complete the form with the same email used at checkout; payment is verified server-side before any Paid status.' : 'TEST mode: no payment session yet. Register/pay first, or submit now and this will be recorded as Application Incomplete (never Paid).';
