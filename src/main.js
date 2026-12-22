@@ -1429,7 +1429,7 @@ function openPaymentModal(show) {
 
   modalContent.innerHTML = `
     <div class="modal-header" style="margin-bottom: 1.5rem;">
-      <h2 style="margin: 0; color: #333; font-size: 1.5rem;">Purchase ${show.ticketType} Ticket</h2>
+      <h2 style="margin: 0; color: #333; font-size: 1.5rem;">Purchase${show.ticketType ? ' ' + show.ticketType : ''} Ticket</h2>
       <p style="margin: 0; color: #333; font-size: 1.5rem;">$${show.ticketCost}</p>
       <button class="close-modal" style="
         position: absolute;
@@ -2015,7 +2015,7 @@ function openReservationModal(show) {
 
   modalContent.innerHTML = `
     <div class="modal-header" style="margin-bottom: 1.5rem;">
-      <h2 style="margin: 0; color: #333; font-size: 1.5rem;">Reserve ${show.ticketType} Ticket</h2>
+      <h2 style="margin: 0; color: #333; font-size: 1.5rem;">Reserve${show.ticketType ? ' ' + show.ticketType : ''} Ticket</h2>
       <button class="close-modal" style="
         position: absolute;
         top: 1rem;
