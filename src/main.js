@@ -792,7 +792,7 @@ function useFallbackData() {
         },
         {
           projectId: "proj_002",
-          projectImage: "http://localhost:5173/src/assets/images/Alexander_Evans_Experience_2.jpg",
+          projectImage: "/shows/romeo-hunte.jpg",
           projectName: "ROMEO HUNTE — Fri Feb 12, 2027 · TBD",
           projectText: "A collaborative project focusing on sustainable design practices",
           projectVideo: "https://example.com/project2.mp4",
