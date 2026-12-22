@@ -169,39 +169,39 @@ const routes = {
                         <div id="projectsGrid">
                             <div class="project" id="moving-project-card">
                                 <div class="project-image">
-                                    <img src="${getRandomImage()}" alt="EPPERSON Project">
+                                    <img src="${getRandomImage()}" alt="PALM ANGELS × JBL Project">
                                 </div>
-                                <div class="project-caption">EPPERSON</div>
+                                <div class="project-caption">PALM ANGELS × JBL<br>Thu Feb 11, 2027 · TBD</div>
                             </div>
                             <div class="project">
                                 <div class="project-image">
-                                    <img src="${getRandomImage()}" alt="DANIEL LEATHERS Project">
+                                    <img src="${getRandomImage()}" alt="ROMEO HUNTE Project">
                                 </div>
-                                <div class="project-caption">DANIEL LEATHERS</div>
+                                <div class="project-caption">ROMEO HUNTE<br>Fri Feb 12, 2027 · TBD</div>
                             </div>
                             <div class="project">
                                 <div class="project-image">
-                                    <img src="${getRandomImage()}" alt="SCOGÉ Project">
+                                    <img src="${getRandomImage()}" alt="KENNCEPTUAL Project">
                                 </div>
-                                <div class="project-caption">SCOGÉ</div>
+                                <div class="project-caption">KENNCEPTUAL<br>Sat Feb 13, 2027 · TBD</div>
                             </div>
                             <div class="project">
                                 <div class="project-image">
-                                    <img src="${getRandomImage()}" alt="CÉLINE Project">
+                                    <img src="${getRandomImage()}" alt="DANIEL'S LEATHER Project">
                                 </div>
-                                <div class="project-caption">CÉLINE</div>
+                                <div class="project-caption">DANIEL'S LEATHER AYNILAL<br>Sun Feb 14, 2027 · TBD</div>
                             </div>
                             <div class="project">
                                 <div class="project-image">
-                                    <img src="${getRandomImage()}" alt="Project Alpha">
+                                    <img src="${getRandomImage()}" alt="AEEX SPECIAL PRESENTATION">
                                 </div>
-                                <div class="project-caption">Project Alpha</div>
+                                <div class="project-caption">AEEX SPECIAL PRESENTATION<br>Mon Feb 15, 2027 · TBD</div>
                             </div>
                             <div class="project">
                                 <div class="project-image">
-                                    <img src="${getRandomImage()}" alt="Project Beta">
+                                    <img src="${getRandomImage()}" alt="AKOMI SHOWROOM — FEB 11–15, 2027">
                                 </div>
-                                <div class="project-caption">Project Beta</div>
+                                <div class="project-caption">AKOMI SHOWROOM<br>Thu Feb 11 + Fri Feb 12, 2027 · TBD</div>
                             </div>
                         </div>
                     </div>
