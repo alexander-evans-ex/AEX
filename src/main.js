@@ -832,7 +832,7 @@ function useFallbackData() {
           projectName: "AKOMI SHOWROOM — Thu Feb 11 + Fri Feb 12, 2027 · TBD",
           projectText: "Thu Feb 11 + Fri Feb 12, 2027 · TBD — Akomi is the footwear label behind the Buttas line. For two days during February week, Alexander Evans Experience hosts the Akomi Showroom for buyers, influencers, and stylists — come see the collection up close.",
           projectVideo: "",
-          projectImages: ["/shows/06-akomi-showroom.jpg"],
+          projectImages: ["/shows/06-akomi-showroom.jpg","/shows/akomi-extra-1.jpg","/shows/akomi-extra-2.jpg","/shows/akomi-extra-3.jpg"],
           projectActive: true
         }
       ],
