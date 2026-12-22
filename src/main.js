@@ -1290,8 +1290,8 @@ function createShowCard(show, isSingleShow = false) {
     </div>
     <div class="showsCta">
       ${canPurchase ? 
-        `<p><b>${show.ticketType}</b> Ticket</p><br><button type="button" class="purchase-btn">Purchase Ticket</button>` :
-        `<p><b>${show.ticketType}</b> Ticket</p><br><button type="button" class="reserve-btn">Reserve Ticket</button>`
+        `${show.ticketType ? '<p><b>' + show.ticketType + '</b> Ticket</p><br>' : ''}<button type="button" class="purchase-btn">Purchase Ticket</button>` :
+        `${show.ticketType ? '<p><b>' + show.ticketType + '</b> Ticket</p><br>' : ''}<button type="button" class="reserve-btn">Reserve Ticket</button>`
       }
     </div>
   `;
