@@ -101,7 +101,7 @@ function initBrowser() {
     if (!form.querySelector('[name="email"]')) { const wrap = document.createElement('div'); wrap.innerHTML = '<label>Email (same as checkout) <input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>'; const first = form.querySelector('[name="fullName"]'); if (first && first.closest('div')) first.closest('div').before(wrap); else form.prepend(wrap); if (email) wrap.querySelector('input').value = email; } form.prepend(note);
     form.addEventListener('submit', async (event) => {
       event.preventDefault(); event.stopImmediatePropagation();
-      const data = Object.fromEntries(new FormData(form).entries());
+      const data = {}; form.querySelectorAll('input,select,textarea').forEach((el) => { const k = el.name || el.id || ''; if (k && el.type !== 'file') data[k] = el.value; const hint = ((el.placeholder || '') + ' ' + k + ' ' + (el.closest('label') ? el.closest('label').textContent : '')).toLowerCase(); if (el.type === 'email') data.email = el.value; else if (hint.includes('full name') || hint.includes('fullname')) data.fullName = el.value; else if (hint.includes('instagram')) data.instagram = el.value; else if (hint.includes('city')) data.city = el.value; else if (el.tagName === 'SELECT') data.delivery = el.value; else if (el.tagName === 'TEXTAREA') data.address = el.value; });
       const fileInput = form.querySelector('input[type="file"]');
       const file = fileInput && fileInput.files && fileInput.files[0];
       const missing = missingFields(data, !!file);
