@@ -4056,3 +4056,32 @@ export {
   getData,
   updateShowsSection
 };
+
+// AEEX Passport registration (test mode) -> PassportRegistrations Sheet + Drive photo
+document.addEventListener('submit', async (event) => {
+  const form = event.target;
+  if (!form || form.id !== 'passport-form') return;
+  event.preventDefault();
+  const status = document.getElementById('passport-status');
+  const btn = form.querySelector('button[type="submit"]');
+  const fd = new FormData(form);
+  const payload = { tab: 'PassportRegistrations', type: 'passport', testMode: true, source: 'website-passport-test', fullName: fd.get('name') || '', instagram: fd.get('instagram') || '', cityBorough: fd.get('city') || '', fulfillment: fd.get('fulfillment') || 'Pickup', address: fd.get('address') || '' };
+  try {
+    if (btn) btn.disabled = true;
+    if (status) status.textContent = 'Submitting registration \u2014 test mode\u2026';
+    const photo = fd.get('photo');
+    if (photo && photo.size) {
+      if (photo.size > 8 * 1024 * 1024) throw new Error('Photo must be under 8 MB.');
+      payload.photoFileName = photo.name;
+      payload.photoMimeType = photo.type || 'image/jpeg';
+      payload.photoBase64 = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(photo); });
+    }
+    const res = await fetch(GAS_POST_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    const result = JSON.parse(await res.text());
+    if (!result.ok) throw new Error(result.error || 'Registration failed.');
+    if (status) status.textContent = 'Registration received \u2014 test mode. Thank you, ' + payload.fullName + '. Fulfillment: ' + payload.fulfillment + '. Next steps: your limited-edition Passport details were saved (Sheet row ' + result.row + ')' + (result.photoFileName ? ' and your photo was saved to Drive as ' + result.photoFileName : '') + '. This was a test-mode registration; no live order was placed.';
+    form.reset();
+  } catch (err) {
+    if (status) status.textContent = 'Registration could not be saved: ' + err.message + ' Please try again or email AlexanderEvansCo@gmail.com with your photo.';
+  } finally { if (btn) btn.disabled = false; }
+});
