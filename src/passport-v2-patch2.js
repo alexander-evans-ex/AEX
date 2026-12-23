@@ -1,0 +1,12 @@
+/* Patch2 (loaded first): reserve using the clicked link's real Stripe href (hostname-aware sandbox link),
+   required asterisks via text nodes, Pickup address hide+disable+clear. Sandbox only. */
+(function(){
+var BACKEND='https://script.google.com/macros/s/AKfycbz6Ya-bFI_p1nxqLjXs9FdjtHBfho1BgZT2rQLItPXRCdOQV-8xoKca4GRVPmC9jnyAyw/exec';
+var q=new URLSearchParams(location.search);
+function ux(){var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){var t=n.textContent.trim();if(/^(Email \(same as checkout\)|Full name|City \/ borough|Pickup or ship\?|Portrait photo)$/.test(t))n.textContent=n.textContent.replace(/\s*$/,'')+' *';});
+ var sel=document.querySelector('select');var ship=sel&&/ship/i.test(sel.value||'');
+ document.querySelectorAll('input,textarea').forEach(function(inp){var lab=inp.closest('label')||(inp.parentElement&&inp.parentElement.querySelector('label'));var wrap=inp.closest('div');var isAddr=(inp.placeholder&&/address/i.test(inp.placeholder))||(lab&&/shipping address/i.test(lab.textContent||''));if(isAddr&&wrap){wrap.style.display=ship?'':'none';inp.disabled=!ship;inp.required=!!ship;if(!ship&&inp.value)inp.value='';}});}
+setInterval(function(){if(document.body)ux();},800);document.addEventListener('change',ux,true);
+window.addEventListener('click',async function(ev){var a=ev.target.closest&&ev.target.closest('a,button');if(!a||!/Register for (your )?Passport/i.test(a.textContent||''))return;if(q.get('passport')==='resume'||q.get('session_id'))return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();var href=a.href||'';var old=a.textContent;a.textContent='Reserving your passport…';try{var e=document.querySelector('input[type=email]');var r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({tab:'PassportRegistrations',type:'passport',testMode:true,action:'reserve',email:e?e.value.trim():''})});var j=await r.json();if(j.soldOut){location.href='/?passport=waitlist';return;}if(!j.ok)throw new Error(j.error||'reserve failed');sessionStorage.setItem('aexOrderReference',j.orderReference);var u=new URL(href);u.searchParams.set('client_reference_id',j.orderReference);if(e&&e.value)u.searchParams.set('prefilled_email',e.value.trim());location.href=u.toString();}catch(err){a.textContent=old;alert('Reservation could not be completed. Please try again. ('+err.message+')');}},true);
+})();
