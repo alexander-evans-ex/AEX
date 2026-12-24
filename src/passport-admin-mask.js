@@ -50,7 +50,7 @@ function hookDoc(doc){
     if(!btn||!/Load real/i.test(btn.textContent||''))return;
     const input=findTokenInput();
     if(!input)return;
-    setTimeout(()=>{const s=Object.getOwnPropertyDescriptor(input.ownerDocument.defaultView.HTMLInputElement.prototype,'value');if(s&&s.set)s.set.call(input,'');else input.value='';input.dispatchEvent(new input.ownerDocument.defaultView.Event('input',{bubbles:true}));input.dataset.aeexShow='';input.type='password';},800);
+    setTimeout(()=>{let tries=0;const iv=setInterval(()=>{tries++;const s=Object.getOwnPropertyDescriptor(input.ownerDocument.defaultView.HTMLInputElement.prototype,'value');if(s&&s.set)s.set.call(input,'');else input.value='';input.dispatchEvent(new input.ownerDocument.defaultView.Event('input',{bubbles:true}));input.dataset.aeexShow='';input.type='password';if(tries>20)clearInterval(iv);},200);},800);
   },true);
 }
 setInterval(()=>{allDocs().forEach(hookDoc);maskToken();},400);
