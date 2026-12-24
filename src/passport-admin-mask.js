@@ -1,17 +1,24 @@
 // Mask the Admin Dashboard ADMIN TOKEN field (sandbox branch).
-function findTokenInput(){
-  const labels=[...document.querySelectorAll('label,div,span,p')];
+// Admin UI may render inside a same-origin iframe, so search those too.
+function allDocs(){
+  const docs=[document];
+  document.querySelectorAll('iframe').forEach(f=>{try{if(f.contentDocument)docs.push(f.contentDocument);}catch(e){}});
+  return docs;
+}
+function findInDoc(doc){
+  const labels=[...doc.querySelectorAll('label,div,span,p')];
   for(const lab of labels){
     if((lab.textContent||'').trim()!=='ADMIN TOKEN')continue;
-    if(lab.htmlFor){const byId=document.getElementById(lab.htmlFor);if(byId)return byId;}
+    if(lab.htmlFor){const byId=doc.getElementById(lab.htmlFor);if(byId)return byId;}
     const inside=lab.querySelector('input');if(inside)return inside;
     let n=lab.nextElementSibling;
     while(n){if(n.tagName==='INPUT')return n;const q=n.querySelector&&n.querySelector('input');if(q)return q;n=n.nextElementSibling;}
-    const parent=lab.parentElement;
-    if(parent){const q=parent.querySelector('input');if(q)return q;}
+    let p=lab.parentElement;
+    for(let i=0;i<4&&p;i++){const q=p.querySelector('input');if(q)return q;p=p.parentElement;}
   }
-  return document.querySelector('input[aria-label*="ADMIN TOKEN" i],input[name*="adminToken" i],input[id*="adminToken" i]');
+  return doc.querySelector('input[aria-label*="ADMIN TOKEN" i],input[name*="adminToken" i],input[id*="adminToken" i]');
 }
+function findTokenInput(){for(const doc of allDocs()){const el=findInDoc(doc);if(el)return el;}return null;}
 function maskToken(){
   const input=findTokenInput();
   if(!input)return;
@@ -22,7 +29,7 @@ function maskToken(){
   input.setAttribute('spellcheck','false');
   if(input.dataset.aeexMasked)return;
   input.dataset.aeexMasked='1';
-  const toggle=document.createElement('button');
+  const toggle=input.ownerDocument.createElement('button');
   toggle.type='button';
   toggle.textContent='Show';
   toggle.setAttribute('aria-label','Show or hide admin token');
@@ -36,12 +43,15 @@ function maskToken(){
   });
   input.insertAdjacentElement('afterend',toggle);
 }
-window.addEventListener('click',ev=>{
-  const btn=ev.target.closest&&ev.target.closest('button');
-  if(!btn||!/Load real/i.test(btn.textContent||''))return;
-  const input=findTokenInput();
-  if(!input)return;
-  setTimeout(()=>{input.value='';input.dataset.aeexShow='';input.type='password';},800);
-},true);
-setInterval(maskToken,400);
+function hookDoc(doc){
+  if(doc.__aeexMaskHooked)return;doc.__aeexMaskHooked=true;
+  doc.addEventListener('click',ev=>{
+    const btn=ev.target.closest&&ev.target.closest('button');
+    if(!btn||!/Load real/i.test(btn.textContent||''))return;
+    const input=findTokenInput();
+    if(!input)return;
+    setTimeout(()=>{input.value='';input.dataset.aeexShow='';input.type='password';},800);
+  },true);
+}
+setInterval(()=>{allDocs().forEach(hookDoc);maskToken();},400);
 maskToken();
