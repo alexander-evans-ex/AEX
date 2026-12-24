@@ -55,3 +55,66 @@ function hookDoc(doc){
 }
 setInterval(()=>{allDocs().forEach(hookDoc);maskToken();},400);
 maskToken();
+
+
+// Clear + re-mask the admin token after ANY Load outcome (success or wrong token).
+(function(){
+  function docs(){
+    const out=[document];
+    document.querySelectorAll('iframe').forEach(f=>{try{if(f.contentDocument)out.push(f.contentDocument);}catch(e){}});
+    return out;
+  }
+  function findToken(){
+    let best=null,bestScore=-1;
+    for(const d of docs()){
+      for(const i of d.querySelectorAll('input')){
+        const meta=((i.type||'')+' '+(i.id||'')+' '+(i.name||'')+' '+(i.placeholder||'')+' '+((i.getAttribute&&i.getAttribute('aria-label'))||'')).toLowerCase();
+        if(i.type!=='password'&&!meta.includes('token')&&!meta.includes('admin'))continue;
+        let score=0,node=i;
+        for(let depth=0;depth<7&&node;depth++){
+          const t=(node.innerText||node.textContent||'').toUpperCase();
+          if(t.includes('ADMIN TOKEN'))score+=5;
+          if(t.includes('LOAD REAL'))score+=3;
+          node=node.parentElement;
+        }
+        if(score>bestScore){bestScore=score;best=i;}
+      }
+    }
+    return bestScore>0?best:null;
+  }
+  function clearToken(){
+    const i=findToken();
+    if(!i)return;
+    const w=(i.ownerDocument&&i.ownerDocument.defaultView)||window;
+    const proto=w.HTMLInputElement&&w.HTMLInputElement.prototype;
+    const desc=proto&&Object.getOwnPropertyDescriptor(proto,'value');
+    if(desc&&desc.set)desc.set.call(i,'');else i.value='';
+    i.dispatchEvent(new w.Event('input',{bubbles:true}));
+    i.dispatchEvent(new w.Event('change',{bubbles:true}));
+    i.type='password';
+    if(i.dataset)i.dataset.aeexShow='';
+    const p=i.parentElement;
+    if(p)p.querySelectorAll('button').forEach(b=>{
+      if(/^(show|hide)$/i.test((b.textContent||'').trim()))b.textContent='Show';
+    });
+  }
+  function ensureMasked(){
+    const i=findToken();
+    if(i&&i.type!=='password'&&!(i.dataset&&i.dataset.aeexShow))i.type='password';
+  }
+  function onLoadClick(e){
+    const b=e.target&&e.target.closest&&e.target.closest('button');
+    if(!b||!/load real/i.test(b.textContent||''))return;
+    [900,1500,2400,3600].forEach(ms=>setTimeout(clearToken,ms));
+  }
+  ensureMasked();
+  setInterval(ensureMasked,600);
+  document.addEventListener('click',onLoadClick,true);
+  setInterval(()=>{
+    docs().slice(1).forEach(d=>{
+      if(d.__aeexAdminClear)return;
+      d.__aeexAdminClear=1;
+      d.addEventListener('click',onLoadClick,true);
+    });
+  },800);
+})();
