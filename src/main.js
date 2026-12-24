@@ -4074,7 +4074,7 @@ document.addEventListener('submit', async (event) => {
       if (photo.size > 8 * 1024 * 1024) throw new Error('Photo must be under 8 MB.');
       payload.photoFileName = photo.name;
       payload.photoMimeType = photo.type || 'image/jpeg';
-      payload.photoBase64 = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(photo); });
+      payload.photoBase64 = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(String(r.result || '').split(',')[1] || ''); r.onerror = reject; r.readAsDataURL(photo); });
     }
     const res = await fetch(GAS_POST_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
     const result = JSON.parse(await res.text());
