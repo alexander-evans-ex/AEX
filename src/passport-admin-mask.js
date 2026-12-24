@@ -28,7 +28,7 @@ function maskToken(){
   input.setAttribute('autocorrect','off');
   input.setAttribute('spellcheck','false');
   if(input.dataset.aeexMasked)return;
-  input.dataset.aeexMasked='1';
+  input.dataset.aeexMasked='1';input.style.maxWidth='calc(100% - 84px)';input.style.boxSizing='border-box';
   const toggle=input.ownerDocument.createElement('button');
   toggle.type='button';
   toggle.textContent='Show';
@@ -50,7 +50,7 @@ function hookDoc(doc){
     if(!btn||!/Load real/i.test(btn.textContent||''))return;
     const input=findTokenInput();
     if(!input)return;
-    setTimeout(()=>{input.value='';input.dataset.aeexShow='';input.type='password';},800);
+    setTimeout(()=>{const s=Object.getOwnPropertyDescriptor(input.ownerDocument.defaultView.HTMLInputElement.prototype,'value');if(s&&s.set)s.set.call(input,'');else input.value='';input.dispatchEvent(new input.ownerDocument.defaultView.Event('input',{bubbles:true}));input.dataset.aeexShow='';input.type='password';},800);
   },true);
 }
 setInterval(()=>{allDocs().forEach(hookDoc);maskToken();},400);
