@@ -1,22 +1,27 @@
 // Mask the Admin Dashboard ADMIN TOKEN field (sandbox branch).
 function findTokenInput(){
-  const inputs=[...document.querySelectorAll('input')];
-  return inputs.find(el=>{
-    const lab=(el.getAttribute('aria-label')||'')+' '+(el.placeholder||'')+' '+(el.name||'')+' '+(el.id||'');
-    if(/admin[\s_-]*token/i.test(lab))return true;
-    const wrap=el.closest('label,div,section,form');
-    return wrap&&/ADMIN TOKEN/.test(wrap.textContent||'')&&el.type!=='checkbox'&&el.type!=='radio'&&el.type!=='file';
-  });
+  const labels=[...document.querySelectorAll('label,div,span,p')];
+  for(const lab of labels){
+    if((lab.textContent||'').trim()!=='ADMIN TOKEN')continue;
+    if(lab.htmlFor){const byId=document.getElementById(lab.htmlFor);if(byId)return byId;}
+    const inside=lab.querySelector('input');if(inside)return inside;
+    let n=lab.nextElementSibling;
+    while(n){if(n.tagName==='INPUT')return n;const q=n.querySelector&&n.querySelector('input');if(q)return q;n=n.nextElementSibling;}
+    const parent=lab.parentElement;
+    if(parent){const q=parent.querySelector('input');if(q)return q;}
+  }
+  return document.querySelector('input[aria-label*="ADMIN TOKEN" i],input[name*="adminToken" i],input[id*="adminToken" i]');
 }
 function maskToken(){
   const input=findTokenInput();
-  if(!input||input.dataset.aeexMasked)return;
-  input.dataset.aeexMasked='1';
-  input.type='password';
+  if(!input)return;
+  if(input.type!=='password'&&!input.dataset.aeexShow)input.type='password';
   input.setAttribute('autocomplete','off');
   input.setAttribute('autocapitalize','off');
   input.setAttribute('autocorrect','off');
   input.setAttribute('spellcheck','false');
+  if(input.dataset.aeexMasked)return;
+  input.dataset.aeexMasked='1';
   const toggle=document.createElement('button');
   toggle.type='button';
   toggle.textContent='Show';
@@ -24,6 +29,7 @@ function maskToken(){
   toggle.style.cssText='margin-left:8px;padding:6px 10px;border:1px solid #888;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer';
   toggle.addEventListener('click',()=>{
     const show=input.type==='password';
+    input.dataset.aeexShow=show?'1':'';
     input.type=show?'text':'password';
     toggle.textContent=show?'Hide':'Show';
     input.focus();
@@ -35,7 +41,7 @@ window.addEventListener('click',ev=>{
   if(!btn||!/Load real/i.test(btn.textContent||''))return;
   const input=findTokenInput();
   if(!input)return;
-  setTimeout(()=>{input.value='';input.type='password';},800);
+  setTimeout(()=>{input.value='';input.dataset.aeexShow='';input.type='password';},800);
 },true);
-setInterval(maskToken,500);
+setInterval(maskToken,400);
 maskToken();
