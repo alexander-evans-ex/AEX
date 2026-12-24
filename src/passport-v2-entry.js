@@ -3,3 +3,4 @@ import './passport-v2-patch2.js';
 import './passport-v2.js/passport-v2.js';
 import './passport-v2-patch.js/passport-v2-patch.js';
 import './passport-email-prefill.js';
+import './passport-admin-mask.js';
