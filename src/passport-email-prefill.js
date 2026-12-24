@@ -54,3 +54,75 @@ window.addEventListener('click',async ev=>{
 },true);
 setInterval(ensureEmailField,600);
 ensureEmailField();
+
+
+// Waitlist email prefill: reuse only the reserve-flow email.
+(function(){
+  const KEY='aeex-passport-email';
+  const valid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||'').trim());
+  function savedEmail(){
+    try{
+      const fromUrl=(new URLSearchParams(location.search).get('email')||'').trim();
+      if(valid(fromUrl)){sessionStorage.setItem(KEY,fromUrl);return fromUrl;}
+      const s=(sessionStorage.getItem(KEY)||'').trim();
+      return valid(s)?s:'';
+    }catch(e){return '';}
+  }
+  function docs(){
+    const out=[document];
+    document.querySelectorAll('iframe').forEach(f=>{try{if(f.contentDocument)out.push(f.contentDocument);}catch(e){}});
+    return out;
+  }
+  function isWaitlist(){
+    if(new URLSearchParams(location.search).get('passport')==='waitlist')return true;
+    const t=(document.body&&document.body.innerText)||'';
+    return /SOLD OUT/.test(t)&&/WAITLIST/.test(t);
+  }
+  function findWaitlistEmail(){
+    let best=null,bestScore=-1;
+    for(const d of docs()){
+      for(const i of d.querySelectorAll('input')){
+        if(i.id==='aeex-register-email')continue;
+        const meta=((i.type||'')+' '+(i.id||'')+' '+(i.name||'')+' '+(i.placeholder||'')+' '+((i.getAttribute&&i.getAttribute('aria-label'))||'')).toLowerCase();
+        if(i.type!=='email'&&!meta.includes('email'))continue;
+        let score=0,node=i;
+        for(let depth=0;depth<7&&node;depth++){
+          const t=(node.innerText||node.textContent||'').toUpperCase();
+          if(t.includes('WAITLIST'))score+=3;
+          if(t.includes('FULL NAME'))score+=2;
+          if(t.includes('SOLD OUT'))score+=2;
+          node=node.parentElement;
+        }
+        if(score>bestScore){bestScore=score;best=i;}
+      }
+    }
+    return bestScore>0?best:null;
+  }
+  function setVal(i,v){
+    const w=(i.ownerDocument&&i.ownerDocument.defaultView)||window;
+    const proto=w.HTMLInputElement&&w.HTMLInputElement.prototype;
+    const desc=proto&&Object.getOwnPropertyDescriptor(proto,'value');
+    if(desc&&desc.set)desc.set.call(i,v);else i.value=v;
+    i.dispatchEvent(new w.Event('input',{bubbles:true}));
+    i.dispatchEvent(new w.Event('change',{bubbles:true}));
+  }
+  document.addEventListener('input',e=>{
+    const t=e.target;
+    if(t&&t.id==='aeex-register-email'&&valid(t.value)){
+      try{sessionStorage.setItem(KEY,t.value.trim());}catch(err){}
+    }
+  },true);
+  let tries=0;
+  const iv=setInterval(()=>{
+    if(++tries>80){clearInterval(iv);return;}
+    if(!isWaitlist())return;
+    const email=savedEmail();
+    if(!email){clearInterval(iv);return;}
+    const i=findWaitlistEmail();
+    if(!i)return;
+    if(i.dataset.aeexWaitlistPrefill){clearInterval(iv);return;}
+    i.dataset.aeexWaitlistPrefill='1';
+    if(!i.value)setVal(i,email);
+    clearInterval(iv);
+  },400);
+})();
