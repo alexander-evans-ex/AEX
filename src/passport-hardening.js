@@ -74,7 +74,7 @@ function readPhoto(file) {
   return new Promise((resolve) => {
     if (!file || !file.size) return resolve({});
     const r = new FileReader();
-    r.onload = () => resolve({ photoBase64: String(r.result || ''), photoName: file.name || 'passport-photo.jpg', photoMimeType: file.type || 'image/jpeg' });
+    r.onload = () => resolve({ photoBase64: String(r.result || '').split(',')[1] || '', photoName: file.name || 'passport-photo.jpg', photoMimeType: file.type || 'image/jpeg' });
     r.onerror = () => resolve({});
     r.readAsDataURL(file);
   });
