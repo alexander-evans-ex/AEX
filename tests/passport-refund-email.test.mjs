@@ -32,3 +32,10 @@ test('refund email detail labels are cancelled and footer has no placeholder', (
   assert.match(backend, /This passport is cancelled and is not valid for pickup or entry/);
   assert.doesNotMatch(backend, /Refund timing\/terms are pending final approval — placeholder only/);
 });
+
+test('reserve: frontend blocks empty/invalid email before API call', () => {
+  assert.match(frontend, /Please enter a valid email address before registering/);
+  assert.match(frontend, /aria-invalid/);
+  assert.match(frontend, /action:'reserve',email:email/);
+  assert.doesNotMatch(frontend, /action:'reserve',email:emailEl\?emailEl\.value\.trim\(\):''/);
+});

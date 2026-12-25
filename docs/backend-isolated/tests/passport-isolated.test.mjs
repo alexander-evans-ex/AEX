@@ -282,3 +282,14 @@ test('routing: unknown/live actions rejected without touching Google', () => {
     'live_mode_not_enabled_in_sandbox_backend');
   assert.equal(parse(L.doGet()).sandbox, true);
 });
+
+test('reserve: empty/invalid email rejected before sheet access', () => {
+  const parse = (out) => JSON.parse(out.getContent());
+  for (const email of ['', '   ', 'not-an-email', 'a@b']) {
+    assert.equal(parse(L.handlePassportSandbox(
+      { action: 'reserve', testMode: true, email })).error,
+      'valid_email_required', email);
+  }
+  assert.match(passportGs, /Email: email,/);
+  assert.doesNotMatch(passportGs, /Email: d\.email \|\| ''/);
+});

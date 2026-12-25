@@ -29,12 +29,16 @@ function formUX(){var labels=[].slice.call(document.querySelectorAll('label'));f
 var resumeRef=q.get('ref')||sessionStorage.getItem('aexOrderReference')||'';
 document.addEventListener('click',async function(ev){var a=ev.target.closest&&ev.target.closest('a,button');if(!a||!/Register for Passport/.test(a.textContent||''))return;
  if(q.get('passport')==='resume'||q.get('session_id'))return; // already paid: complete form below, never pay again
- ev.preventDefault();ev.stopPropagation();a.textContent='Reserving your passport…';
- try{var emailEl=document.querySelector('input[type=email]');var r=await api({action:'reserve',email:emailEl?emailEl.value.trim():''});
+ ev.preventDefault();ev.stopPropagation();
+ var emailEl=document.querySelector('input[type=email]');var email=emailEl?emailEl.value.trim().toLowerCase():'';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){if(emailEl){emailEl.setAttribute('aria-invalid','true');emailEl.focus();emailEl.scrollIntoView({behavior:'smooth',block:'center'});}alert('Please enter a valid email address before registering.');return;}
+ if(emailEl)emailEl.removeAttribute('aria-invalid');
+ a.textContent='Reserving your passport…';
+ try{var r=await api({action:'reserve',email:email});
   if(r.soldOut){waitlist('All 100 passports are paid or currently reserved (30-minute holds).');return;}
   if(!r.ok)throw new Error(r.error||'reserve failed');
   sessionStorage.setItem('aexOrderReference',r.orderReference);
-  var u=new URL(C.stripe);u.searchParams.set('client_reference_id',r.orderReference);if(emailEl&&emailEl.value)u.searchParams.set('prefilled_email',emailEl.value.trim());
+  var u=new URL(C.stripe);u.searchParams.set('client_reference_id',r.orderReference);u.searchParams.set('prefilled_email',email);
   location.href=u.toString();
  }catch(e){a.textContent='Register for Passport — $100';alert('Reservation could not be completed. Please try again. ('+e.message+')');}},true);
 /* Resume submit: paid+incomplete completes without payment (photo read as base64) */

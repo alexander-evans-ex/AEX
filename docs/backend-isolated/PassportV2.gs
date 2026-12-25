@@ -613,6 +613,10 @@ function v2SavePhoto_(data, ref) {
 /* ================= customer actions ================= */
 
 function v2Reserve_(d) {
+  var email = String((d && d.email) || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    return v2Json_({ ok: false, error: 'valid_email_required' });
+  }
   var cfg = v2ConfigError_(['SANDBOX_SPREADSHEET_ID']);
   if (cfg) return cfg;
   var sh = v2RegSheet_();
@@ -629,7 +633,7 @@ function v2Reserve_(d) {
     var ref = v2Ref_();
     var exp = new Date(now + V2_HOLD_MIN * 60000);
     v2Append_(sh, {
-      Timestamp: new Date(), TestMode: true, Email: d.email || '',
+      Timestamp: new Date(), TestMode: true, Email: email,
       Source: 'reserve', Status: 'Reserved', OrderStatus: 'Reserved',
       PaymentStatus: 'Reserved', RegistrationStatus: 'Incomplete',
       FulfillmentStatus: 'Not Started', OrderReference: ref,
