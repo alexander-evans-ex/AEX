@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { verifyStripeSignature, isDuplicate } from '../api/stripe-webhook.js';
+import { verifyStripeSignature, isDuplicate } from '../../api/stripe-webhook.js/stripe-webhook.js';
 // Fake secret only — never a real key. Run: node --test tests/
 const secret = 'whsec_test_fake_only';
 const body = JSON.stringify({ id: 'evt_test_1', type: 'checkout.session.completed', livemode: false, data: { object: { id: 'cs_test_fake' } } });
