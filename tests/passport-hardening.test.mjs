@@ -20,9 +20,9 @@ test('redirect parsing captures sandbox session_id only', () => {
   assert.equal(parseReturnParams('?session_id=cs_live_nope').sessionId, '');
 });
 test('payload is flat TEST data with exact email key, session and photo; never claims Paid', () => {
-  const p = buildRegistrationPayload({ sessionId: SID, fields: { email: 'test@example.com', fullName: 'Test Person', city: 'Miami', delivery: 'Pickup' }, photoBase64: 'data:image/jpeg;base64,AAA', photoName: 'TEST-photo.jpg' });
+  const p = buildRegistrationPayload({ sessionId: SID, fields: { email: 'test@example.com', fullName: 'Ada Example', city: 'Miami', delivery: 'Pickup' }, photoBase64: 'data:image/jpeg;base64,AAA', photoName: 'TEST-photo.jpg' });
   assert.equal(p.email, 'test@example.com'); assert.equal(p.type, 'passport'); assert.equal(p.testMode, true);
-  assert.equal(p.fullName, 'TEST - Test Person'); assert.equal(p.session_id, SID);
+  assert.equal(p.fullName, 'TEST - Ada Example'); assert.equal(p.session_id, SID);
   assert.equal(p.photoBase64.startsWith('data:image/jpeg'), true); assert.notEqual(p.status, 'Paid');
   const unpaid = buildRegistrationPayload({ fields: { email: 'test@example.com', fullName: 'Test Person' } });
   assert.equal(unpaid.status, 'Application Incomplete'); assert.equal(unpaid.session_id, '');
