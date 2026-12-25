@@ -3,8 +3,8 @@
 // live Register link and live submit handler are unchanged. Never put a
 // Stripe secret key or Resend key in this file or in GitHub.
 export const SANDBOX_PAYMENT_LINK = 'https://buy.stripe.com/test_00w4gBcic8km6ZDfuk0ZW01';
-// Existing AEXDBSEND Apps Script web app (deployment v20, Resend-ready).
-export const PASSPORT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz6Ya-bFI_p1nxqLjXs9FdjtHBfho1BgZT2rQLItPXRCdOQV-8xoKca4GRVPmC9jnyAyw/exec';
+// Browser calls the Vercel proxy only; backend URL/secret stay server-side.
+export const PASSPORT_ENDPOINT = '/api/passport';
 export const ORDER_STATUSES = ['Paid', 'Application Incomplete', 'Processing', 'Ready for Pickup', 'Shipped', 'Completed'];
 const TRANSITIONS = {
   'Application Incomplete': ['Paid', 'Processing'],

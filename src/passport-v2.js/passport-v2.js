@@ -3,7 +3,7 @@
    required asterisks + Pickup address hide/clear. Luxury black/gold, no redesign of existing page. */
 (function(){
 'use strict';
-var CONFIG={sandbox:{testMode:true,backend:'https://script.google.com/macros/s/AKfycbz6Ya-bFI_p1nxqLjXs9FdjtHBfho1BgZT2rQLItPXRCdOQV-8xoKca4GRVPmC9jnyAyw/exec',stripe:'https://buy.stripe.com/test_6oUeVf9gA3I8a7E4oP9ws00',capacity:100,holdMinutes:30},live:{enabled:false,testMode:false,backend:'',stripe:'',capacity:100,holdMinutes:30}};
+var CONFIG={sandbox:{testMode:true,backend:'/api/passport',stripe:'https://buy.stripe.com/test_6oUeVf9gA3I8a7E4oP9ws00',capacity:100,holdMinutes:30},live:{enabled:false,testMode:false,backend:'',stripe:'',capacity:100,holdMinutes:30}};
 var C=CONFIG.sandbox, q=new URLSearchParams(location.search);
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 async function api(payload){var r=await fetch(C.backend,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({tab:'PassportRegistrations',type:'passport',testMode:C.testMode},payload))});return r.json();}
@@ -27,7 +27,7 @@ function formUX(){var labels=[].slice.call(document.querySelectorAll('label'));f
  if(sel){sel.addEventListener('change',sync);sync();setInterval(sync,1500);}}
 /* ---- Reserve before Stripe; paid resume never pays again ---- */
 var resumeRef=q.get('ref')||sessionStorage.getItem('aexOrderReference')||'';
-document.addEventListener('click',async function(ev){var a=ev.target.closest&&ev.target.closest('a,button');if(!a||!/Register for Passport/.test(a.textContent||''))return;
+document.addEventListener('click',async function(ev){var a=ev.target.closest&&ev.target.closest('a,button');if(!a||!/Register for (your )?Passport/i.test(a.textContent||''))return;
  if(q.get('passport')==='resume'||q.get('session_id'))return; // already paid: complete form below, never pay again
  ev.preventDefault();ev.stopPropagation();
  var emailEl=document.querySelector('input[type=email]');var email=emailEl?emailEl.value.trim().toLowerCase():'';

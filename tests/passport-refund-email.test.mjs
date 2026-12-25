@@ -39,3 +39,30 @@ test('reserve: frontend blocks empty/invalid email before API call', () => {
   assert.match(frontend, /action:'reserve',email:email/);
   assert.doesNotMatch(frontend, /action:'reserve',email:emailEl\?emailEl\.value\.trim\(\):''/);
 });
+
+test('passport browser modules use /api/passport proxy, never shared backend URL', async () => {
+  const { readFileSync: read } = await import('node:fs');
+  for (const rel of [
+    '../src/passport-v2.js/passport-v2.js',
+    '../src/passport-v2-patch.js/passport-v2-patch.js',
+    '../src/passport-v2-patch2.js',
+    '../src/passport-email-prefill.js',
+    '../src/passport-admin-enhance.js',
+  ]) {
+    const src = read(new URL(rel, import.meta.url), 'utf8');
+    assert.match(src, /\/api\/passport/, rel);
+    assert.doesNotMatch(src, /script\.google\.com\/macros/, rel);
+  }
+  const patch2 = read(new URL('../src/passport-v2-patch2.js', import.meta.url), 'utf8');
+  assert.match(patch2, /Please enter a valid email address before registering/);
+});
+
+test('proxy normalizes legacy actions, forces testMode, strips client secret', async () => {
+  const { normalizePassportPayload } = await import('../api/passport.js');
+  assert.deepEqual(
+    normalizePassportPayload({ action: 'passportReserve', email: 'a@example.com', testMode: false, sharedSecret: 'client', tab: 'x' }, 'server'),
+    { action: 'reserve', email: 'a@example.com', testMode: true, sharedSecret: 'server' });
+  assert.equal(normalizePassportPayload({ action: 'stripeWebhook' }, 'server'), null);
+  assert.equal(normalizePassportPayload({ action: 'getShows' }, 'server'), null);
+  assert.equal(normalizePassportPayload({ action: 'passportAdminPhoto' }, 'server').action, 'adminPhoto');
+});

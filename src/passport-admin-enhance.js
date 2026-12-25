@@ -1,7 +1,7 @@
 // Admin enhancements (sandbox): private photo thumbnails via
 // token-authorized backend action + mobile-responsive dashboard.
 // Token is only sent in POST body, never in URL, never logged.
-const BACKEND='https://script.google.com/macros/s/AKfycbz6Ya-bFI_p1nxqLjXs9FdjtHBfho1BgZT2rQLItPXRCdOQV-8xoKca4GRVPmC9jnyAyw/exec';
+const BACKEND='/api/passport';
 let capturedToken='';
 const style=document.createElement('style');
 style.textContent=`

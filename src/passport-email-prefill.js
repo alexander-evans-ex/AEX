@@ -2,7 +2,7 @@
 // Fix: link text is "Register for your Passport" (not "Register Passport") and the
 // form renders an email label with no email input, so the earlier patch never
 // intercepted the click and never captured an email.
-const BACKEND='https://script.google.com/macros/s/AKfycbz6Ya-bFI_p1nxqLjXs9FdjtHBfho1BgZT2rQLItPXRCdOQV-8xoKca4GRVPmC9jnyAyw/exec';
+const BACKEND='/api/passport';
 const FALLBACK_LINK='https://buy.stripe.com/test_9B628s8dM9gA5cE4Kz4c800';
 const isTestHost=/vercel\.app$/.test(location.hostname)||/localhost|127\.0\.0\.1/.test(location.hostname);
 let busy=false;
@@ -41,7 +41,7 @@ window.addEventListener('click',async ev=>{
  const original=link.textContent;
  link.textContent='Reserving your passport...';
  try{
-  const r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({tab:'PassportRegistrations',type:'passport',testMode:isTestHost,action:'reserve',email})});
+  const r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({tab:'PassportRegistrations',type:'passport',testMode:true,action:'reserve',email})});
   const o=await r.json();
   if(o.soldOut){location.href='?passport=waitlist&email='+encodeURIComponent(email);return;}
   if(!o.ok||!o.orderReference)throw new Error(o.error||'reserve failed');
