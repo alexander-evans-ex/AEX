@@ -22,13 +22,13 @@ test('resume form is disabled for refunded/cancelled orders', () => {
 
 test('email CTA is table-based with explicit line-height and padding', () => {
   assert.match(backend, /<table role="presentation"/);
-  assert.match(backend, /display:inline-block;padding:16px 28px/);
-  assert.match(backend, /font-size:16px;line-height:20px/);
+  assert.match(backend, /display:inline-block;'\s*\+\s*'padding:16px 28px/);
+  assert.match(backend, /font-size:16px;'\s*\+\s*'line-height:20px/);
   assert.match(backend, /mso-padding-alt:16px 28px/);
 });
 
 test('refund email detail labels are cancelled and footer has no placeholder', () => {
-  assert.match(backend, /Payment: <b>Refunded<\/b><br>Registration: <b>Cancelled<\/b><br>Fulfillment: <b>Cancelled<\/b>/);
+  assert.match(backend, /Payment: <b>Refunded<\/b><br>Registration: <b>Cancelled<\/b>' \+\s*'<br>Fulfillment: <b>Cancelled<\/b>/);
   assert.match(backend, /This passport is cancelled and is not valid for pickup or entry/);
   assert.doesNotMatch(backend, /Refund timing\/terms are pending final approval — placeholder only/);
 });
