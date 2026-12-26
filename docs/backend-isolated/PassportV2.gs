@@ -1399,3 +1399,24 @@ function refundIsolatedEditor() {
   Logger.log(JSON.stringify(summary));
   return JSON.stringify(summary);
 }
+
+/* Editor-only sandbox E2E helper: refunded order admin guards. */
+function refundedGuardsIsolatedEditor() {
+  var token = v2Prop_('ADMIN_TOKEN');
+  var ref = 'AEX-TEST-TRV4G9KVJ7NK';
+  var entry = JSON.parse(v2Admin_({
+    action: 'adminVerifyEntry', adminToken: token, orderReference: ref,
+    markCollected: true
+  }).getContent());
+  var ready = JSON.parse(v2Admin_({
+    action: 'adminUpdate', adminToken: token, orderReference: ref,
+    fulfillmentStatus: 'Ready for Pickup'
+  }).getContent());
+  var complete = JSON.parse(v2Admin_({
+    action: 'adminUpdate', adminToken: token, orderReference: ref,
+    fulfillmentStatus: 'Completed'
+  }).getContent());
+  var summary = { entry: entry, ready: ready, complete: complete };
+  Logger.log(JSON.stringify(summary));
+  return JSON.stringify(summary);
+}
