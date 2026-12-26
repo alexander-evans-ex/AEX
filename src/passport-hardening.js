@@ -64,6 +64,7 @@ export function missingFields(fields = {}, hasPhoto = false) {
   const missing = [];
   if (!String(fields.fullName || '').trim()) missing.push('full name');
   if (!isValidEmail(fields.email)) missing.push('a valid email');
+  if (!String(fields.instagram || '').trim()) missing.push('Instagram handle');
   if (!String(fields.city || '').trim()) missing.push('city');
   if (!String(fields.delivery || '').trim()) missing.push('delivery option');
   if (/ship|mail|deliver/i.test(fields.delivery || '') && !String(fields.address || '').trim()) missing.push('shipping address');
