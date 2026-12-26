@@ -3,7 +3,7 @@
  *
  * Reconciles the repository copy with the deployed Resend/EmailStatus
  * behavior (Dec 23-24, 2026) without touching the Production backend:
- *  - Resend send-only email from passport@alexanderevansco.com
+ *  - Resend send-only email from passport@alexanderevansexp.com
  *    (RESEND_FROM property may override the display form).
  *  - EmailStatus + Customer/Admin status, provider IDs, timestamps.
  *  - Retry only Failed/Pending, never Sent, never creates a duplicate row.
@@ -32,7 +32,7 @@ var V2_LIVE_ENABLED = false;
 var V2_REG_SHEET = 'PassportRegistrations_TEST';
 var V2_WAITLIST_SHEET = 'Waitlist_TEST';
 var V2_AUDIT_SHEET = 'AuditLog_TEST';
-var V2_DEFAULT_FROM = 'Alexander Evans Experience <passport@alexanderevansco.com>';
+var V2_DEFAULT_FROM = 'Alexander Evans Experience <passport@alexanderevansexp.com>';
 
 var V2_HEADERS = [
   'Timestamp', 'TestMode', 'FullName', 'Email', 'Instagram', 'CityBorough',
@@ -1286,6 +1286,8 @@ function cleanupExpiredReservationsEditor() {
    Dec 25 isolated test order without exposing ADMIN_TOKEN outside
    Script Properties. Not routed by the web app. */
 function retryIsolatedRecoveryEmailEditor() {
+  PropertiesService.getScriptProperties().setProperty(
+    'RESEND_FROM', 'Alexander Evans Experience <passport@alexanderevansexp.com>');
   var out = v2Admin_({
     action: 'adminRetryEmail',
     adminToken: v2Prop_('ADMIN_TOKEN'),
