@@ -9,7 +9,7 @@ let busy=false;
 function registerLink(){return [...document.querySelectorAll('a,button')].find(el=>/register[\s\S]*passport/i.test(el.textContent||'')&&!/waitlist/i.test(el.textContent||''));}
 function ensureEmailField(){
  const link=registerLink();
- if(!link||document.getElementById('aeex-register-email'))return;
+ if(!link||document.getElementById('aeex-register-email'))return; const existing=[...document.querySelectorAll('input[type=email]')].find(i=>i.offsetParent!==null); if(existing){existing.id=existing.id||'aeex-register-email'; return;}
  const wrap=document.createElement('div');
  wrap.id='aeex-register-email-wrap';
  wrap.style.cssText='margin:0 0 14px;max-width:100%';
