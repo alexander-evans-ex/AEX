@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizePassportPayload, passportMode } from '../api/passport.js';
 import { webhookMode } from '../api/stripe-webhook.js/stripe-webhook.js';
-import { validatePaymentLink, policyAcceptance, POLICY_VERSION, ADDITIONAL_CHARGES_CLAUSE, POLICY_PLACEHOLDERS, policyHtml } from '../src/passport-config.js';
+import { validatePaymentLink, policyAcceptance, POLICY_VERSION, ADDITIONAL_CHARGES_CLAUSE, POLICY_DETAILS, policyHtml } from '../src/passport-config.js';
 
 test('proxy forces test in Preview, live in Production, strips client mode/secret', () => {
   assert.deepEqual(
@@ -32,7 +32,13 @@ test('policy acceptance carries version + timestamp only when checked', () => {
   const a = policyAcceptance(true, new Date('2026-12-26T00:00:00Z'));
   assert.deepEqual(a, { policyAccepted: true, policyVersion: POLICY_VERSION, policyAcceptedAt: '2026-12-26T00:00:00.000Z' });
   assert.match(ADDITIONAL_CHARGES_CLAUSE, /additional charges beyond the \$100 passport/);
-  assert.match(POLICY_PLACEHOLDERS.pickup, /TO BE CONFIRMED BEFORE SALE/);
+  assert.equal(POLICY_VERSION, '2026-12-26-standard-v2');
+  assert.match(POLICY_DETAILS.pickup, /JBL SoHo, Feb 10–15, 2027/);
+  assert.match(POLICY_DETAILS.pickup, /hours will be confirmed by email/);
+  assert.match(POLICY_DETAILS.shipping, /\$15.*tracked shipping with signature/);
+  assert.match(POLICY_DETAILS.shipping, /Order by Feb 1, 2027.*pickup only/);
+  assert.match(POLICY_DETAILS.support, /alexanderevansco@gmail\.com.*2 business days/);
+  assert.doesNotMatch(policyHtml(), /TO BE CONFIRMED BEFORE SALE/);
   assert.match(policyHtml(), /aeex-policy-accept/);
 });
 

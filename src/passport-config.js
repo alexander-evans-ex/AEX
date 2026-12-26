@@ -23,11 +23,11 @@ export function validatePaymentLink(mode, link) {
 export const PAYMENT_LINK = IS_LIVE ? LIVE_PAYMENT_LINK : SANDBOX_PAYMENT_LINK;
 export const PAYMENT_LINK_READY = validatePaymentLink(PASSPORT_MODE, PAYMENT_LINK);
 
-export const POLICY_VERSION = '2026-12-25-standard-v1';
-export const POLICY_PLACEHOLDERS = {
-  pickup: '[TO BE CONFIRMED BEFORE SALE: pickup location, dates, hours, final cutoff]',
-  shipping: '[TO BE CONFIRMED BEFORE SALE: shipping fee, carrier, ship-by / pickup-only cutoff]',
-  support: '[TO BE CONFIRMED BEFORE SALE: support email, hours, response target]',
+export const POLICY_VERSION = '2026-12-26-standard-v2';
+export const POLICY_DETAILS = {
+  pickup: 'Pickup is at JBL SoHo, Feb 10–15, 2027. Pickup hours will be confirmed by email before Fashion Week.',
+  shipping: 'Shipping is $15 for US tracked shipping with signature. Order by Feb 1, 2027 for shipping; orders after Feb 1, 2027 are pickup only.',
+  support: 'Support: alexanderevansco@gmail.com. We aim to respond within 2 business days.',
 };
 export const ADDITIONAL_CHARGES_CLAUSE =
   'Some shows, presentations, after-parties, partner experiences, food/drink, merchandise, or premium seating/benefits may incur additional charges beyond the $100 passport price. Any additional charge, discount, or passport-holder price will be stated before purchase/registration for that show or benefit; the passport does not guarantee free admission to every ancillary event unless expressly stated.';
@@ -35,14 +35,14 @@ export const ADDITIONAL_CHARGES_CLAUSE =
 export const POLICY_SECTIONS = [
   ['Purchase & edition', 'AEEX Passport is $100, limited to 100 numbered editions (001–100), personalized with holder name, photo, and city for Feb 11–15, 2027. Edition is assigned only after verified payment, in payment order. One passport per named holder. If payment succeeds but registration is incomplete, use the emailed completion link — do not pay again.'],
   ['Additional charges', ADDITIONAL_CHARGES_CLAUSE],
-  ['Pickup', `Named holder only, with government photo ID matching the passport name plus order reference. No third-party pickup. Uncollected passports: reminder, then shipping at holder expense. ${POLICY_PLACEHOLDERS.pickup}`],
-  ['Shipping', `US only, tracked with signature. Pickup-only after the print cutoff. ${POLICY_PLACEHOLDERS.shipping}`],
+  ['Pickup', `Named holder only, with government photo ID matching the passport name plus order reference. No third-party pickup. Uncollected passports: reminder, then shipping at holder expense. ${POLICY_DETAILS.pickup}`],
+  ['Shipping', POLICY_DETAILS.shipping],
   ['Refunds', 'Full refund before personalization/print lock. After print lock, limited/no refund for no-show or unused benefits; full refund if AEEX cancels the passport program. Refunded edition numbers are retired and never reused; a refunded passport is void for pickup, shipping, entry, discounts, gifts, and stamps.'],
   ['Transfers & entry', 'Non-transferable and photo-bound; corrections only before print cutoff. Entry remains subject to venue capacity, security, age, and house rules. Screenshots or another person\u2019s passport are not valid.'],
   ['Lost / damaged', 'One paid replacement before Fashion Week if production allows; original is voided. No door replacement without AEEX lead approval.'],
   ['Photo & privacy', 'Photo is used only for passport personalization and pickup/entry verification, never marketing without separate consent. Production photos are deleted 90 days after Feb 15, 2027. 18+ only.'],
   ['Waitlist & disputes', 'Waitlist is free, in signup order, with a 24-hour purchase window if a place opens. Chargebacks suspend the passport pending outcome; reinstatement is AEEX-lead approval only.'],
-  ['Support', POLICY_PLACEHOLDERS.support],
+  ['Support', POLICY_DETAILS.support],
 ];
 
 export function policyAcceptance(checked, now = new Date()) {
@@ -66,7 +66,7 @@ export function requirePolicyAcceptance(doc) {
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function policyHtml() {
   return `<section id="aeex-passport-policies"><h3>AEEX Passport Policies</h3>` +
-    `<p>Policy version ${POLICY_VERSION}. Standard policies approved Dec 25, 2026; bracketed pickup/shipping/support details must be confirmed before live sale.</p>` +
+    `<p>Policy version ${POLICY_VERSION}. Standard policies approved Dec 25, 2026; pickup/shipping/support defaults approved Dec 26, 2026.</p>` +
     POLICY_SECTIONS.map(([h, b]) => `<h4>${esc(h)}</h4><p>${esc(b)}</p>`).join('') +
     `<label><input type="checkbox" id="aeex-policy-accept" required> I have read and accept the AEEX Passport policies, including the additional-charges clause. *</label></section>`;
 }
