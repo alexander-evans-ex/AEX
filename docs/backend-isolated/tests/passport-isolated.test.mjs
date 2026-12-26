@@ -256,7 +256,7 @@ test('isolation static checks: no production IDs, no MailApp, props-only config'
     'BUSINESS_EMAIL', 'PASSPORT_BASE_URL',
   ]) assert.match(all, new RegExp(name), name);
   assert.match(passportGs, /api\.resend\.com\/emails/);
-  assert.match(passportGs, /passport@alexanderevansco\.com/);
+  assert.match(passportGs, /passport@alexanderevansexp\.com/);
   assert.match(passportGs, /LockService\.getScriptLock/);
   assert.match(codeGs, /live_mode_not_enabled_in_sandbox_backend/);
   assert.doesNotMatch(codeGs, /AEXShows|AEXProjects|doGet.*shows/i);
