@@ -28,7 +28,7 @@ test('payload is flat TEST data with exact email key, session and photo; never c
   assert.equal(unpaid.status, 'Application Incomplete'); assert.equal(unpaid.session_id, '');
 });
 test('incomplete fields are listed for recovery', () => {
-  assert.deepEqual(missingFields({ fullName: 'Test', email: 'bad' }, false), ['a valid email', 'city', 'delivery option', 'passport photo']);
+  assert.deepEqual(missingFields({ fullName: 'Test', email: 'bad' }, false), ['a valid email', 'Instagram handle', 'city', 'delivery option', 'passport photo']);
 });
 test('sandbox link, endpoint, statuses', () => {
   assert.equal(SANDBOX_PAYMENT_LINK, 'https://buy.stripe.com/test_00w4gBcic8km6ZDfuk0ZW01');
