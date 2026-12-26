@@ -40,7 +40,7 @@ export function canTransition(from, to) { return from === to || (TRANSITIONS[fro
 // session the status is Application Incomplete; with a session the server
 // verifies it (paid, $100, email match) before any Paid status, and without
 // STRIPE_TEST_SECRET_KEY it records pending verification, never Paid.
-export function buildRegistrationPayload({ sessionId, email, fields = {}, photoBase64 = '', photoName = '', photoMimeType = '' }) {
+export function buildRegistrationPayload({ sessionId, email, fields = {}, photoBase64 = '', photoName = '', photoMimeType = '', policy = null, testMode = true }) {
   const clean = {};
   for (const [k, v] of Object.entries(fields)) if (typeof v === 'string') clean[k] = v.trim();
   const em = String(email || clean.email || '').trim();
@@ -48,9 +48,9 @@ export function buildRegistrationPayload({ sessionId, email, fields = {}, photoB
   const sid = isValidSessionId(sessionId) ? sessionId.trim() : '';
   return {
     action: 'register', type: 'passport', tab: 'PassportRegistrations',
-    targetSheet: 'PassportRegistrations_TEST', testMode: true, environment: 'TEST',
+    targetSheet: testMode ? 'PassportRegistrations_TEST' : 'PassportRegistrations', testMode, environment: testMode ? 'TEST' : 'LIVE', ...(policy || {}),
     email: em, Email: em, applicantEmail: em, emailAddress: em,
-    fullName: name && !/^TEST\b/i.test(name) ? 'TEST - ' + name : name,
+    fullName: testMode && name && !/^TEST\b/i.test(name) ? 'TEST - ' + name : name,
     instagram: clean.instagram || '', city: clean.city || '',
     delivery: clean.delivery || '', address: clean.address || '',
     session_id: sid, stripeSessionId: sid, checkoutSessionId: sid,

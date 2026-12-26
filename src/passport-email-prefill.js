@@ -2,8 +2,8 @@
 // Fix: link text is "Register for your Passport" (not "Register Passport") and the
 // form renders an email label with no email input, so the earlier patch never
 // intercepted the click and never captured an email.
+import { TEST_MODE, PAYMENT_LINK, PAYMENT_LINK_READY, requirePolicyAcceptance } from './passport-config.js';
 const BACKEND='/api/passport';
-const FALLBACK_LINK='https://buy.stripe.com/test_9B628s8dM9gA5cE4Kz4c800';
 const isTestHost=/vercel\.app$/.test(location.hostname)||/localhost|127\.0\.0\.1/.test(location.hostname);
 let busy=false;
 function registerLink(){return [...document.querySelectorAll('a,button')].find(el=>/register[\s\S]*passport/i.test(el.textContent||'')&&!/waitlist/i.test(el.textContent||''));}
@@ -37,15 +37,17 @@ window.addEventListener('click',async ev=>{
  const input=document.getElementById('aeex-register-email');
  const email=(input&&input.value.trim().toLowerCase())||'';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){if(input){input.focus();if(input.reportValidity)input.reportValidity();}return;}
+ const policy=requirePolicyAcceptance(document);if(!policy)return;
+ if(!PAYMENT_LINK_READY){alert('Registration is not open yet.');return;}
  busy=true;
  const original=link.textContent;
  link.textContent='Reserving your passport...';
  try{
-  const r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({tab:'PassportRegistrations',type:'passport',testMode:true,action:'reserve',email})});
+  const r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({tab:'PassportRegistrations',type:'passport',testMode:TEST_MODE,action:'reserve',email,...policy})});
   const o=await r.json();
   if(o.soldOut){location.href='?passport=waitlist&email='+encodeURIComponent(email);return;}
   if(!o.ok||!o.orderReference)throw new Error(o.error||'reserve failed');
-  const base=link.href&&link.href.includes('buy.stripe.com')?link.href:FALLBACK_LINK;
+  const base=PAYMENT_LINK;
   const u=new URL(base);
   u.searchParams.set('client_reference_id',o.orderReference);
   u.searchParams.set('prefilled_email',email);

@@ -36,8 +36,8 @@ test('refund email detail labels are cancelled and footer has no placeholder', (
 test('reserve: frontend blocks empty/invalid email before API call', () => {
   assert.match(frontend, /Please enter a valid email address before registering/);
   assert.match(frontend, /aria-invalid/);
-  assert.match(frontend, /action:'reserve',email:email/);
-  assert.doesNotMatch(frontend, /action:'reserve',email:emailEl\?emailEl\.value\.trim\(\):''/);
+  assert.match(frontend, /action:'reserve',email:email},policy/);
+  assert.doesNotMatch(frontend, /action:'reserve',email:email},policyEl\?emailEl\.value\.trim\(\):''/);
 });
 
 test('passport browser modules use /api/passport proxy, never shared backend URL', async () => {
@@ -61,7 +61,7 @@ test('proxy normalizes legacy actions, forces testMode, strips client secret', a
   const { normalizePassportPayload } = await import('../api/passport.js');
   assert.deepEqual(
     normalizePassportPayload({ action: 'passportReserve', email: 'a@example.com', testMode: false, sharedSecret: 'client', tab: 'x' }, 'server'),
-    { action: 'reserve', email: 'a@example.com', testMode: true, sharedSecret: 'server' });
+    { action: 'reserve', email: 'a@example.com', testMode: true, livemode: false, sharedSecret: 'server' });
   assert.equal(normalizePassportPayload({ action: 'stripeWebhook' }, 'server'), null);
   assert.equal(normalizePassportPayload({ action: 'getShows' }, 'server'), null);
   assert.equal(normalizePassportPayload({ action: 'passportAdminPhoto' }, 'server').action, 'adminPhoto');

@@ -1,7 +1,10 @@
-// AEX Passport browser proxy (SANDBOX/PREVIEW).
-// Browser code calls /api/passport only. The Apps Script backend URL and
-// shared secret stay server-side in Vercel Preview env vars:
-// PASSPORT_BACKEND_URL, PASSPORT_SHARED_SECRET. Never expose either to client.
+// AEX Passport browser proxy. Browser code calls /api/passport only; the Apps
+// Script backend URL and shared secret stay server-side in Vercel env vars
+// (PASSPORT_BACKEND_URL, PASSPORT_SHARED_SECRET, scoped per environment:
+// Preview=sandbox backend, Production=production backend). Mode is forced
+// here, never trusted from the client: VERCEL_ENV=production => live,
+// preview/development => test. PASSPORT_MODE may be set explicitly but must
+// agree with VERCEL_ENV or requests fail closed.
 const ALLOWED = new Set([
   'reserve', 'waitlist', 'getConfirmation', 'getResume',
   'completeRegistration', 'register',
@@ -13,15 +16,26 @@ const LEGACY = {
   passportWaitlist: 'waitlist',
   passportAdminPhoto: 'adminPhoto',
 };
-export function normalizePassportPayload(input, sharedSecret) {
+export function passportMode(env = process.env) {
+  const vercel = String(env.VERCEL_ENV || '').toLowerCase();
+  const explicit = String(env.PASSPORT_MODE || '').toLowerCase();
+  const fromVercel = vercel === 'production' ? 'live' : 'sandbox';
+  if (explicit && explicit !== 'live' && explicit !== 'sandbox') return null;
+  if (explicit && vercel && explicit !== fromVercel) return null;
+  return explicit || fromVercel;
+}
+export function normalizePassportPayload(input, sharedSecret, env = process.env) {
+  const mode = passportMode(env);
+  if (!mode) return null;
   const data = { ...(input || {}) };
   data.action = LEGACY[data.action] || data.action;
   if (!ALLOWED.has(data.action)) return null;
   delete data.sharedSecret;
   delete data.tab;
   delete data.type;
-  data.testMode = true;
-  delete data.livemode;
+  delete data.mode;
+  data.testMode = mode !== 'live';
+  data.livemode = mode === 'live';
   if (sharedSecret) data.sharedSecret = sharedSecret;
   return data;
 }
@@ -50,7 +64,7 @@ export default async function handler(req, res) {
     return res.status(tooLarge ? 413 : 400).json({ ok: false, error: tooLarge ? 'payload_too_large' : 'invalid_json' });
   }
   const payload = normalizePassportPayload(input, shared);
-  if (!payload) return res.status(400).json({ ok: false, error: 'unknown_action' });
+  if (!payload) return res.status(400).json({ ok: false, error: passportMode() ? 'unknown_action' : 'passport_mode_misconfigured' });
   try {
     const upstream = await fetch(url, {
       method: 'POST',

@@ -1,6 +1,7 @@
 // Admin enhancements (sandbox): private photo thumbnails via
 // token-authorized backend action + mobile-responsive dashboard.
 // Token is only sent in POST body, never in URL, never logged.
+import { TEST_MODE } from './passport-config.js';
 const BACKEND='/api/passport';
 let capturedToken='';
 const style=document.createElement('style');
@@ -36,7 +37,7 @@ async function loadPhoto(img){
   if(!m||!token)return;
   img.dataset.aeexPhoto='loading';
   try{
-    const r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain'},cache:'no-store',body:JSON.stringify({action:'passportAdminPhoto',testMode:true,adminToken:token,orderReference:m[0]})});
+    const r=await fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain'},cache:'no-store',body:JSON.stringify({action:'passportAdminPhoto',testMode:TEST_MODE,adminToken:token,orderReference:m[0]})});
     const o=await r.json();
     if(o&&o.ok&&o.data){img.src='data:'+(o.mime||'image/jpeg')+';base64,'+o.data;img.dataset.aeexPhoto='done';}
     else{img.alt='Private passport photo unavailable';img.dataset.aeexPhoto='error';}

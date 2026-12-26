@@ -5,6 +5,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { getRandomImage } from './imageManifest.js' // Import image manifest and getRandomImage function
 import { getStripeKey } from './config.js'
+import { IS_LIVE, TEST_MODE, getPolicyAcceptanceFromDom } from './passport-config.js'
 
 // ----- GSAP Setup -----
 gsap.registerPlugin(ScrollTrigger);
@@ -4057,7 +4058,8 @@ export {
   updateShowsSection
 };
 
-// AEEX Passport registration (test mode) -> PassportRegistrations Sheet + Drive photo
+// AEEX Passport legacy form. Sandbox keeps prior behavior; live completion
+// runs through the emailed resume link + /api/passport proxy, never direct GAS.
 document.addEventListener('submit', async (event) => {
   const form = event.target;
   if (!form || form.id !== 'passport-form') return;
@@ -4065,7 +4067,8 @@ document.addEventListener('submit', async (event) => {
   const status = document.getElementById('passport-status');
   const btn = form.querySelector('button[type="submit"]');
   const fd = new FormData(form);
-  const payload = { tab: 'PassportRegistrations', type: 'passport', testMode: true, source: 'website-passport-test', fullName: fd.get('name') || '', instagram: fd.get('instagram') || '', cityBorough: fd.get('city') || '', fulfillment: fd.get('fulfillment') || 'Pickup', address: fd.get('address') || '' };
+  if (IS_LIVE) { if (status) status.textContent = 'Please use the secure completion link in your confirmation email to finish registration. You will not be asked to pay again.'; return; }
+  const payload = { tab: 'PassportRegistrations', type: 'passport', testMode: TEST_MODE, source: 'website-passport-test', ...(getPolicyAcceptanceFromDom(document) || {}), fullName: fd.get('name') || '', instagram: fd.get('instagram') || '', cityBorough: fd.get('city') || '', fulfillment: fd.get('fulfillment') || 'Pickup', address: fd.get('address') || '' };
   try {
     if (btn) btn.disabled = true;
     if (status) status.textContent = 'Submitting registration \u2014 test mode\u2026';

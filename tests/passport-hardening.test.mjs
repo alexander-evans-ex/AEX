@@ -32,7 +32,7 @@ test('incomplete fields are listed for recovery', () => {
 });
 test('sandbox link, endpoint, statuses', () => {
   assert.equal(SANDBOX_PAYMENT_LINK, 'https://buy.stripe.com/test_00w4gBcic8km6ZDfuk0ZW01');
-  assert.match(PASSPORT_ENDPOINT, /script\.google\.com\/macros\/s\/AKfycbz6Ya-/);
+  assert.equal(PASSPORT_ENDPOINT, '/api/passport');
   assert.deepEqual(ORDER_STATUSES, ['Paid', 'Application Incomplete', 'Processing', 'Ready for Pickup', 'Shipped', 'Completed']);
   assert.equal(canTransition('Paid', 'Processing'), true); assert.equal(canTransition('Completed', 'Paid'), false);
   assert.match(paymentLinkWithEmail('test@example.com'), /prefilled_email=test%40example\.com/);
