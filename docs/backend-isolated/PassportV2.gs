@@ -1281,3 +1281,16 @@ function cleanupExpiredReservationsEditor() {
     return n;
   } finally { lock.releaseLock(); }
 }
+
+/* Editor-only sandbox E2E helper: retry failed recovery email for the
+   Dec 25 isolated test order without exposing ADMIN_TOKEN outside
+   Script Properties. Not routed by the web app. */
+function retryIsolatedRecoveryEmailEditor() {
+  var out = v2Admin_({
+    action: 'adminRetryEmail',
+    adminToken: v2Prop_('ADMIN_TOKEN'),
+    orderReference: 'AEX-TEST-TRV4G9KVJ7NK'
+  });
+  Logger.log(out.getContent());
+  return out.getContent();
+}
