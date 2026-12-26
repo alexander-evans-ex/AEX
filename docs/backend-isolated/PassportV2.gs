@@ -1323,3 +1323,32 @@ function adminVerifyIsolatedEditor() {
   Logger.log(JSON.stringify(summary));
   return JSON.stringify(summary);
 }
+
+/* Editor-only sandbox E2E helper: simulated duplicate checkout webhook
+   with same event/session IDs. Live Stripe resend remains separate. */
+function duplicateWebhookIsolatedEditor() {
+  var sh = v2RegSheet_();
+  function snap() {
+    var rows = v2Rows_(sh).filter(function (r) {
+      return r.OrderReference === 'AEX-TEST-TRV4G9KVJ7NK';
+    });
+    var r = rows[0] || {};
+    return {
+      rowCount: rows.length, edition: r.EditionNumber || '',
+      payment: r.PaymentStatus || '', registration: r.RegistrationStatus || '',
+      customerEmailId: r.CustomerEmailId || '', adminEmailId: r.AdminEmailId || '',
+      emailHistory: r.EmailHistory || ''
+    };
+  }
+  var before = snap();
+  var out = JSON.parse(v2Webhook_({
+    sharedSecret: v2Prop_('PASSPORT_SHARED_SECRET'), testMode: true,
+    eventType: 'checkout.session.completed',
+    eventId: 'evt_1UqYNbQDQ6Nh8WgnkwHnVVM7',
+    sessionId: 'cs_test_a0bqD8zYdjzBeZgruz0Np0MSUu409o0GxCUX6pwCZJxSEbcRTPj80hoHbC',
+    clientReferenceId: 'AEX-TEST-TRV4G9KVJ7NK'
+  }).getContent());
+  var summary = { before: before, result: out, after: snap() };
+  Logger.log(JSON.stringify(summary));
+  return JSON.stringify(summary);
+}
