@@ -1352,3 +1352,50 @@ function duplicateWebhookIsolatedEditor() {
   Logger.log(JSON.stringify(summary));
   return JSON.stringify(summary);
 }
+
+/* Editor-only sandbox E2E helpers Dec 25: ship transition + Stripe TEST
+   refund using secret from Script Properties internally. */
+function adminShipIsolatedEditor() {
+  var token = v2Prop_('ADMIN_TOKEN');
+  var ref = 'AEX-TEST-4WN7B2CPS2FR';
+  var processing = JSON.parse(v2Admin_({
+    action: 'adminUpdate', adminToken: token, orderReference: ref,
+    fulfillmentStatus: 'Processing'
+  }).getContent());
+  var shipped = JSON.parse(v2Admin_({
+    action: 'adminUpdate', adminToken: token, orderReference: ref,
+    fulfillmentStatus: 'Shipped', trackingNumber: 'TEST-TRACK-002'
+  }).getContent());
+  var entry = JSON.parse(v2Admin_({
+    action: 'adminVerifyEntry', adminToken: token, orderReference: ref,
+    markCollected: false
+  }).getContent());
+  var summary = { processing: processing, shipped: shipped, entry: entry };
+  Logger.log(JSON.stringify(summary));
+  return JSON.stringify(summary);
+}
+function refundIsolatedEditor() {
+  var key = v2Prop_('STRIPE_TEST_SECRET_KEY');
+  if (!key || (key.indexOf('sk_test_') !== 0 && key.indexOf('rk_test_') !== 0)) {
+    throw new Error('stripe_test_key_required');
+  }
+  var resp = UrlFetchApp.fetch('https://api.stripe.com/v1/refunds', {
+    method: 'post', muteHttpExceptions: true,
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Idempotency-Key': 'aeex-sandbox-refund-TRV-dec25'
+    },
+    payload: {
+      payment_intent: 'pi_3UqYNaQDQ6Nh8Wgn11wj9IYh',
+      amount: '10000', reason: 'requested_by_customer'
+    }
+  });
+  var body = JSON.parse(resp.getContentText() || '{}');
+  var summary = {
+    http: resp.getResponseCode(), id: body.id || null,
+    status: body.status || null, amount: body.amount || null,
+    error: body.error ? body.error.message : null
+  };
+  Logger.log(JSON.stringify(summary));
+  return JSON.stringify(summary);
+}
