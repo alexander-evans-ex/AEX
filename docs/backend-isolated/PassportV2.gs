@@ -1296,3 +1296,30 @@ function retryIsolatedRecoveryEmailEditor() {
   Logger.log(out.getContent());
   return out.getContent();
 }
+
+/* Editor-only sandbox E2E helper: admin list/photo/entry verification
+   for Dec 25 isolated order. Logs summary only, never photo data/secrets. */
+function adminVerifyIsolatedEditor() {
+  var token = v2Prop_('ADMIN_TOKEN');
+  var list = JSON.parse(v2Admin_({ action: 'adminList', adminToken: token }).getContent());
+  var rec = (list.records || []).filter(function (r) {
+    return r.orderReference === 'AEX-TEST-TRV4G9KVJ7NK';
+  })[0] || null;
+  var photo = JSON.parse(v2Admin_({
+    action: 'adminPhoto', adminToken: token,
+    orderReference: 'AEX-TEST-TRV4G9KVJ7NK'
+  }).getContent());
+  var entry = JSON.parse(v2Admin_({
+    action: 'adminVerifyEntry', adminToken: token,
+    orderReference: 'AEX-TEST-TRV4G9KVJ7NK', markCollected: false
+  }).getContent());
+  var summary = {
+    listOk: !!list.ok, record: rec,
+    photoOk: !!photo.ok, photoMime: photo.mime || null,
+    photoDataLength: photo.data ? photo.data.length : 0,
+    photoError: photo.error || null,
+    entry: entry
+  };
+  Logger.log(JSON.stringify(summary));
+  return JSON.stringify(summary);
+}
