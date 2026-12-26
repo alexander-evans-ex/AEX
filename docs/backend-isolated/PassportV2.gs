@@ -1420,3 +1420,31 @@ function refundedGuardsIsolatedEditor() {
   Logger.log(JSON.stringify(summary));
   return JSON.stringify(summary);
 }
+
+/* Editor-only sandbox E2E helpers Dec 25: recent reconciliation +
+   cap/waitlist simulation (no seeding, no counter pollution). */
+function reconcileRecentIsolatedEditor() {
+  var out = v2Reconcile_({ limit: 20, sinceDays: 1 });
+  Logger.log(out.getContent());
+  return out.getContent();
+}
+function capWaitlistSimIsolatedEditor() {
+  var now = Date.now();
+  var full = [];
+  for (var i = 1; i <= 100; i++) {
+    full.push({ PaymentStatus: 'Paid', EditionNumber: logicFmtEdition_(i) });
+  }
+  var atCap = logicDecideReserve_(full, now, 100);
+  var refunded = full.slice(0, 99).concat([{
+    PaymentStatus: 'Refunded', EditionNumber: '100/100'
+  }]);
+  var refundedCap = logicDecideReserve_(refunded, now, 100);
+  var expired = full.slice(0, 99).concat([{
+    PaymentStatus: 'Reserved',
+    ReservationExpiresAt: new Date(now - 60000).toISOString()
+  }]);
+  var expiredSeat = logicDecideReserve_(expired, now, 100);
+  var summary = { atCap: atCap, refundedCap: refundedCap, expiredSeat: expiredSeat };
+  Logger.log(JSON.stringify(summary));
+  return JSON.stringify(summary);
+}
