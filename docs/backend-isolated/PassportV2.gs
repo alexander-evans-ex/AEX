@@ -8,7 +8,7 @@
  *  - EmailStatus + Customer/Admin status, provider IDs, timestamps.
  *  - Retry only Failed/Pending, never Sent, never creates a duplicate row.
  *  - Branded black/gold table CTA (Gmail-mobile safe), refund = Cancelled.
- *  - Server validation: $100.00 / USD / configured price+product / test mode.
+ *  - Server validation: $100 pickup / $115 shipping / USD / configured price+product / test mode.
  *  - 100-edition cap under LockService, 30-minute reservations,
  *    editions 001-100 never reused after refund, free waitlist.
  *  - Admin token gate; photos stay private, thumbnail only via adminPhoto.
@@ -27,11 +27,15 @@
 var V2_CAPACITY = 100;
 var V2_HOLD_MIN = 30;
 var V2_AMOUNT_CENTS = 10000;
+var V2_SHIPPING_CENTS = 1500;
+var V2_PICKUP_TOTAL_CENTS = 10000;
+var V2_SHIP_TOTAL_CENTS = 11500;
 var V2_CURRENCY = 'usd';
 var V2_LIVE_ENABLED = false;
 var V2_REG_SHEET = 'PassportRegistrations_TEST';
 var V2_WAITLIST_SHEET = 'Waitlist_TEST';
 var V2_AUDIT_SHEET = 'AuditLog_TEST';
+var V2_POLICY_VERSION = '2026-12-26-standard-v3';
 var V2_DEFAULT_FROM = 'Alexander Evans Experience <passport@alexanderevansexp.com>';
 
 var V2_HEADERS = [
@@ -45,7 +49,9 @@ var V2_HEADERS = [
   'EmailStatus', 'CustomerEmailStatus', 'CustomerEmailId',
   'CustomerEmailSentAt', 'AdminEmailStatus', 'AdminEmailId',
   'AdminEmailSentAt', 'LastEmailKind', 'EmailRetryCount', 'LastEmailError',
-  'EmailHistory'
+  'EmailHistory', 'PolicyAccepted', 'PolicyVersion', 'PolicyAcceptedAt',
+  'CheckoutFulfillment', 'ShippingFee', 'ShippingCollected',
+  'CheckoutTotal', 'ShippingAddress'
 ];
 var V2_WAITLIST_HEADERS = [
   'Timestamp', 'TestMode', 'FullName', 'Email', 'OrderReference',
@@ -82,6 +88,32 @@ function logicEditionNum_(r) {
   return m ? parseInt(m[1], 10) : 0;
 }
 function logicFmtEdition_(n) { return ('00' + n).slice(-3) + '/100'; }
+function logicPolicyAcceptance_(d) {
+  d = d || {};
+  if (d.policyAccepted !== true) return { ok: false, error: 'policy_acceptance_required' };
+  if (String(d.policyVersion || '') !== V2_POLICY_VERSION) {
+    return { ok: false, error: 'policy_version_mismatch' };
+  }
+  var at = new Date(d.policyAcceptedAt || '');
+  if (isNaN(at.getTime())) return { ok: false, error: 'policy_timestamp_required' };
+  if (at.getTime() > Date.now() + 5 * 60000) {
+    return { ok: false, error: 'policy_timestamp_in_future' };
+  }
+  return { ok: true, version: V2_POLICY_VERSION, acceptedAt: at };
+}
+/** Accept payload policy, or a valid policy already stored at reserve time. */
+function logicPolicyForRecord_(d, existing) {
+  var fromPayload = logicPolicyAcceptance_(d || {});
+  if (fromPayload.ok) return fromPayload;
+  existing = existing || {};
+  var stored = logicPolicyAcceptance_({
+    policyAccepted: existing.PolicyAccepted === true ||
+      String(existing.PolicyAccepted || '').toUpperCase() === 'TRUE',
+    policyVersion: existing.PolicyVersion,
+    policyAcceptedAt: existing.PolicyAcceptedAt
+  });
+  return stored.ok ? stored : fromPayload;
+}
 /** Next edition is max-ever-assigned + 1: refunded editions are never reused. */
 function logicNextEdition_(rows) {
   var max = 0;
@@ -145,6 +177,53 @@ function logicEventSeen_(rows, eventId) {
   });
   return found;
 }
+
+function logicNormalizeFulfillment_(v) {
+  return /ship/i.test(String(v || '')) ? 'Ship' :
+    (/pickup/i.test(String(v || '')) ? 'Pickup' : '');
+}
+function logicCheckoutChoice_(session) {
+  session = session || {};
+  var total = session.amount_total;
+  var td = session.total_details || {};
+  var sc = session.shipping_cost || {};
+  var shipAmt = td.amount_shipping != null ? td.amount_shipping :
+    (sc.amount_total != null ? sc.amount_total :
+      (typeof total === 'number' ? total - V2_AMOUNT_CENTS : null));
+  var details = session.shipping_details || session.collected_information &&
+    session.collected_information.shipping_details || null;
+  var addr = details && details.address || null;
+  var address = '';
+  if (addr) address = [details.name, addr.line1, addr.line2, addr.city,
+    addr.state, addr.postal_code, addr.country].filter(Boolean).join(', ');
+  return {
+    checkoutFulfillment: shipAmt === V2_SHIPPING_CENTS ? 'Ship' :
+      (shipAmt === 0 ? 'Pickup' : ''),
+    shippingFeeCents: shipAmt, shippingCollected: shipAmt === V2_SHIPPING_CENTS,
+    checkoutTotalCents: total, shippingAddress: address,
+    shippingCountry: addr && addr.country || ''
+  };
+}
+function logicFulfillmentMatchesCheckout_(record, requested) {
+  var paidChoice = logicNormalizeFulfillment_(
+    record && (record.CheckoutFulfillment || record.checkoutFulfillment));
+  if (!paidChoice) return { ok: true, checkoutFulfillment: '' };
+  var req = logicNormalizeFulfillment_(requested);
+  return req === paidChoice
+    ? { ok: true, checkoutFulfillment: paidChoice }
+    : { ok: false, error: 'fulfillment_mismatch_checkout_choice',
+        checkoutFulfillment: paidChoice };
+}
+function logicExpectedRefundCents_(record) {
+  var total = Number(record && (record.CheckoutTotalCents ||
+    record.checkoutTotalCents));
+  if (total === V2_PICKUP_TOTAL_CENTS || total === V2_SHIP_TOTAL_CENTS) return total;
+  total = Math.round(Number(record && record.CheckoutTotal) * 100);
+  if (total === V2_PICKUP_TOTAL_CENTS || total === V2_SHIP_TOTAL_CENTS) return total;
+  return logicNormalizeFulfillment_(record &&
+    (record.CheckoutFulfillment || record.Fulfillment)) === 'Ship'
+    ? V2_SHIP_TOTAL_CENTS : V2_PICKUP_TOTAL_CENTS;
+}
 /**
  * Validate a retrieved Stripe Checkout Session before marking anything Paid.
  * expected: {amountCents, currency, priceId, productId, orderReference}
@@ -154,8 +233,16 @@ function logicValidateStripeSession_(session, expected) {
   if (!session || session.error) return { ok: false, error: 'session_not_found' };
   if (session.livemode !== false) return { ok: false, error: 'live_session_rejected' };
   if (session.payment_status !== 'paid') return { ok: false, error: 'session_not_paid' };
-  if (session.amount_total !== (expected.amountCents || V2_AMOUNT_CENTS)) {
+  var choice = logicCheckoutChoice_(session);
+  var base = expected.amountCents || V2_AMOUNT_CENTS;
+  if ([base, base + V2_SHIPPING_CENTS].indexOf(session.amount_total) < 0 ||
+      choice.shippingFeeCents !== session.amount_total - base ||
+      [0, V2_SHIPPING_CENTS].indexOf(choice.shippingFeeCents) < 0) {
     return { ok: false, error: 'amount_mismatch' };
+  }
+  if (choice.checkoutFulfillment === 'Ship' && choice.shippingCountry &&
+      String(choice.shippingCountry).toUpperCase() !== 'US') {
+    return { ok: false, error: 'shipping_country_not_supported' };
   }
   if (String(session.currency || '').toLowerCase() !== (expected.currency || V2_CURRENCY)) {
     return { ok: false, error: 'currency_mismatch' };
@@ -177,16 +264,22 @@ function logicValidateStripeSession_(session, expected) {
     });
     if (!match) return { ok: false, error: 'price_or_product_mismatch' };
   }
-  return { ok: true };
+  return Object.assign({ ok: true }, choice);
 }
-function logicValidateRefundCharge_(charge) {
+function logicValidateRefundCharge_(charge, expectedTotalCents) {
   if (!charge || charge.error) return { ok: false, error: 'charge_not_found' };
   if (charge.livemode !== false) return { ok: false, error: 'live_charge_rejected' };
   if (!charge.amount_refunded) return { ok: false, error: 'refund_not_verified' };
-  if (charge.amount_refunded < V2_AMOUNT_CENTS) {
-    return { ok: false, error: 'partial_refund_manual_review', partial: true };
+  var expectedTotal = expectedTotalCents || V2_PICKUP_TOTAL_CENTS;
+  if (charge.amount != null &&
+      [V2_PICKUP_TOTAL_CENTS, V2_SHIP_TOTAL_CENTS].indexOf(charge.amount) < 0) {
+    return { ok: false, error: 'refund_amount_mismatch' };
   }
-  return { ok: true };
+  if (charge.amount_refunded < expectedTotal) {
+    return { ok: false, error: 'partial_refund_manual_review', partial: true,
+      expectedTotalCents: expectedTotal };
+  }
+  return { ok: true, expectedTotalCents: expectedTotal };
 }
 /**
  * Fulfillment transitions. Refunded/cancelled is terminal: it can never move
@@ -453,7 +546,7 @@ function v2EmailHtml_(kind, rec) {
   var title = v2EmailSubject_(kind);
   var body = {
     confirmation: 'Welcome to the edition of 100. Keep your order reference safe.',
-    recovery: 'Payment received — you will not be asked to pay again. Please complete your registration (photo, city and fulfillment).',
+    recovery: 'Payment received — you will not be asked to pay again. Please complete your registration (photo and city; fulfillment must match your Stripe checkout choice).',
     incomplete: 'Payment received — you will not be asked to pay again. Please complete your registration.',
     waitlist: 'All 100 passports are currently paid or reserved. No payment was taken. We will email you if a place opens.',
     refund: 'Your payment has been refunded and fulfillment is cancelled. This passport is not valid for pickup or entry. No further action is needed. Refund timing depends on your bank.'
@@ -471,6 +564,18 @@ function v2EmailHtml_(kind, rec) {
       (rec.Fulfillment ? '<br>Fulfillment: ' + v2Esc_(rec.Fulfillment) +
         (rec.FulfillmentStatus ? ' (' + v2Esc_(rec.FulfillmentStatus) + ')' : '') : '');
   }
+  var checkoutChoice = logicNormalizeFulfillment_(
+    rec.CheckoutFulfillment || rec.Fulfillment);
+  if (checkoutChoice) {
+    var shipFee = rec.ShippingFee != null && rec.ShippingFee !== ''
+      ? Number(rec.ShippingFee) : (checkoutChoice === 'Ship' ? 15 : 0);
+    var checkoutTotal = rec.CheckoutTotal != null && rec.CheckoutTotal !== ''
+      ? Number(rec.CheckoutTotal) : (checkoutChoice === 'Ship' ? 115 : 100);
+    detail += '<br>Checkout choice: <b>' +
+      (checkoutChoice === 'Ship' ? 'Shipping' : 'Free local pickup') +
+      '</b><br>Shipping: <b>$' + shipFee.toFixed(2) +
+      '</b><br>Total paid: <b>$' + checkoutTotal.toFixed(2) + '</b>';
+  }
   var cta = (kind === 'recovery' || kind === 'incomplete')
     ? 'Complete your registration' : 'View confirmation';
   var button = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" ' +
@@ -483,8 +588,9 @@ function v2EmailHtml_(kind, rec) {
     'border-radius:999px">' + cta + '</a></td></tr></table>';
   var footer = refunded
     ? 'This passport is cancelled and is not valid for pickup or entry.'
-    : 'Shipping, pickup, refund and photo-retention terms are pending final ' +
-      'approval and are not stated in this sandbox email.';
+    : 'Pickup: JBL SoHo, Feb 10–15, 2027; hours by email. Shipping: $15 ' +
+      'tracked with signature, collected at Stripe checkout; free local pickup. ' +
+      'Support: alexanderevansco@gmail.com.';
   return '<div style="background:#050505;color:#f5ead2;font-family:Georgia,serif;' +
     'padding:24px 12px"><div style="max-width:560px;margin:auto;' +
     'border:1px solid #b08d3e;padding:32px 24px;background:#0b0b0b">' +
@@ -617,6 +723,8 @@ function v2Reserve_(d) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return v2Json_({ ok: false, error: 'valid_email_required' });
   }
+  var policy = logicPolicyAcceptance_(d);
+  if (!policy.ok) return v2Json_({ ok: false, error: policy.error });
   var cfg = v2ConfigError_(['SANDBOX_SPREADSHEET_ID']);
   if (cfg) return cfg;
   var sh = v2RegSheet_();
@@ -638,7 +746,8 @@ function v2Reserve_(d) {
       PaymentStatus: 'Reserved', RegistrationStatus: 'Incomplete',
       FulfillmentStatus: 'Not Started', OrderReference: ref,
       ReservationId: ref, ReservationExpiresAt: exp, WaitlistFlag: false,
-      EmailStatus: 'Pending'
+      PolicyAccepted: true, PolicyVersion: policy.version,
+      PolicyAcceptedAt: policy.acceptedAt, EmailStatus: 'Pending'
     });
     v2Audit_('customer', 'reserve', ref, 'ok', 'holdMinutes=' + V2_HOLD_MIN);
     return v2Json_({
@@ -685,6 +794,10 @@ function v2Public_(r) {
     editionNumber: r.EditionNumber || r.Edition || '',
     orderReference: r.OrderReference || '',
     fulfillment: r.Fulfillment || '',
+    checkoutFulfillment: r.CheckoutFulfillment || '',
+    shippingFee: r.ShippingFee === '' || r.ShippingFee == null ? null : Number(r.ShippingFee),
+    shippingCollected: r.ShippingCollected === true || String(r.ShippingCollected).toUpperCase() === 'TRUE',
+    checkoutTotal: r.CheckoutTotal === '' || r.CheckoutTotal == null ? null : Number(r.CheckoutTotal),
     paymentStatus: cancelled ? 'Refunded'
       : (r.PaymentStatus || (logicIsPaid_(r) ? 'Paid' : 'Unpaid')),
     registrationStatus: cancelled ? 'Cancelled' : (r.RegistrationStatus || ''),
@@ -711,7 +824,10 @@ function v2ValidateForm_(d, existing) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return 'valid_email_required';
   if (!city) return 'city_required';
   if (!/pickup|ship/i.test(ful)) return 'fulfillment_required';
-  if (/ship/i.test(ful) && !String(d.address || existing.Address || '').trim()) {
+  var match = logicFulfillmentMatchesCheckout_(existing, ful);
+  if (!match.ok) return match.error;
+  if (/ship/i.test(ful) &&
+      !String(d.address || existing.Address || existing.ShippingAddress || '').trim()) {
     return 'shipping_address_required';
   }
   if (!d.photoBase64 && !existing.PhotoFileId && !existing.PhotoLink) {
@@ -720,7 +836,8 @@ function v2ValidateForm_(d, existing) {
   return '';
 }
 function v2FormObj_(d, existing, ref) {
-  var ful = /ship/i.test(String(d.fulfillment || d.delivery || '')) ? 'Ship' : 'Pickup';
+  var ful = logicNormalizeFulfillment_(d.fulfillment || d.delivery ||
+    existing.CheckoutFulfillment || existing.Fulfillment) || 'Pickup';
   var photo = v2SavePhoto_(d, ref);
   return {
     FullName: String(d.fullName || d.name || existing.FullName || '').trim(),
@@ -728,12 +845,16 @@ function v2FormObj_(d, existing, ref) {
     Instagram: d.instagram || existing.Instagram || '',
     CityBorough: d.city || d.cityBorough || existing.CityBorough || '',
     Fulfillment: ful,
-    Address: ful === 'Ship' ? String(d.address || existing.Address || '').trim() : '',
+    Address: ful === 'Ship' ? String(d.address || existing.Address || existing.ShippingAddress || '').trim() : '',
     PhotoName: photo.name || existing.PhotoName || '',
     PhotoFileId: photo.fileId || existing.PhotoFileId || '',
     PhotoLink: photo.link || existing.PhotoLink || '',
     RegistrationStatus: 'Complete',
-    Status: 'Registered'
+    Status: 'Registered',
+    PolicyAccepted: true,
+    PolicyVersion: V2_POLICY_VERSION,
+    PolicyAcceptedAt: (logicPolicyForRecord_(d, existing).acceptedAt ||
+      existing.PolicyAcceptedAt || '')
   };
 }
 
@@ -759,6 +880,8 @@ function v2Complete_(d) {
         editionNumber: r.EditionNumber || r.Edition, record: v2Public_(r)
       });
     }
+    var policy = logicPolicyForRecord_(d, r);
+    if (!policy.ok) return v2Json_({ ok: false, error: policy.error });
     var err = v2ValidateForm_(d, r);
     if (err) return v2Json_({ ok: false, error: err });
     if (r.Email && d.email &&
@@ -801,6 +924,7 @@ function v2ApplyPaidSession_(sh, rows, session, eventId, source) {
       String(rec.StripeSessionId || '') === String(session.id)) {
     return { ok: true, duplicate: true, record: rec };
   }
+  var choice = logicCheckoutChoice_(session);
   var email = (session.customer_details && session.customer_details.email) ||
     session.customer_email || (rec && rec.Email) || '';
   var name = (session.customer_details && session.customer_details.name) ||
@@ -827,7 +951,17 @@ function v2ApplyPaidSession_(sh, rows, session, eventId, source) {
       rec.FulfillmentStatus !== 'Cancelled') ? rec.FulfillmentStatus : 'Not Started',
     OrderReference: ref || (rec && rec.OrderReference),
     ReservationId: ref || (rec && rec.OrderReference),
-    StripeEventIds: eventIds
+    StripeEventIds: eventIds,
+    Fulfillment: complete ? (rec.Fulfillment || choice.checkoutFulfillment)
+      : choice.checkoutFulfillment,
+    CheckoutFulfillment: choice.checkoutFulfillment,
+    ShippingFee: choice.shippingFeeCents / 100,
+    ShippingCollected: choice.shippingCollected,
+    CheckoutTotal: choice.checkoutTotalCents / 100,
+    ShippingAddress: choice.shippingAddress || (rec && rec.ShippingAddress) || '',
+    Address: choice.checkoutFulfillment === 'Ship'
+      ? (choice.shippingAddress || (rec && rec.Address) || '')
+      : ((rec && rec.Address) || '')
   };
   var row;
   if (rec) { v2Write_(sh, rec._row, obj); row = rec._row; }
@@ -872,6 +1006,10 @@ function v2Register_(d) {
     if (sessionEmail && d.email &&
         String(sessionEmail).toLowerCase() !== String(d.email).trim().toLowerCase()) {
       return v2Json_({ ok: false, error: 'email_mismatch', orderReference: ref });
+    }
+    var policy = logicPolicyForRecord_(d, existing || {});
+    if (!policy.ok) {
+      return v2Json_({ ok: false, error: policy.error, orderReference: ref });
     }
     var err = v2ValidateForm_(d, existing || {});
     if (err) return v2Json_({ ok: false, error: err, orderReference: ref });
@@ -923,10 +1061,11 @@ function v2Webhook_(d) {
 
     if (d.eventType === 'charge.refunded') {
       var charge = v2StripeGet_('charges/' + encodeURIComponent(d.chargeId || ''));
-      var chargeVerdict = logicValidateRefundCharge_(charge);
       var rr = v2Find_(rows, 'TransactionId',
           (charge && charge.payment_intent) || d.paymentIntentId) ||
         v2Find_(rows, 'OrderReference', d.clientReferenceId);
+      var chargeVerdict = logicValidateRefundCharge_(charge,
+        logicExpectedRefundCents_(rr || {}));
       if (!chargeVerdict.ok) {
         if (rr && chargeVerdict.partial) {
           v2Write_(sh, rr._row, {
@@ -1030,6 +1169,10 @@ function v2Admin_(d) {
           registrationStatus: r.RegistrationStatus || '',
           fulfillmentStatus: r.FulfillmentStatus || 'Not Started',
           fulfillment: r.Fulfillment || '',
+          checkoutFulfillment: r.CheckoutFulfillment || '',
+          shippingFee: r.ShippingFee === '' || r.ShippingFee == null ? null : Number(r.ShippingFee),
+          shippingCollected: r.ShippingCollected === true || String(r.ShippingCollected).toUpperCase() === 'TRUE',
+          checkoutTotal: r.CheckoutTotal === '' || r.CheckoutTotal == null ? null : Number(r.CheckoutTotal),
           trackingNumber: r.TrackingNumber || '',
           emailStatus: r.EmailStatus || '',
           customerEmailStatus: r.CustomerEmailStatus || '',
@@ -1157,7 +1300,7 @@ function v2Admin_(d) {
  *
  * Safety: only AEX-TEST- client references are processed; each candidate
  * session is re-retrieved with line items and must pass full server
- * validation ($100/USD/price/product/test-mode) before Paid is written.
+ * validation ($100 pickup/$115 shipping/USD/price/product/test-mode) before Paid is written.
  * Refunded/cancelled rows are never resurrected. Already-paid same-session
  * rows are skipped, so reruns are idempotent. Every run is audit-logged.
  * Admin-token action; also runnable from the editor as

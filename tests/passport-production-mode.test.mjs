@@ -32,10 +32,12 @@ test('policy acceptance carries version + timestamp only when checked', () => {
   const a = policyAcceptance(true, new Date('2026-12-26T00:00:00Z'));
   assert.deepEqual(a, { policyAccepted: true, policyVersion: POLICY_VERSION, policyAcceptedAt: '2026-12-26T00:00:00.000Z' });
   assert.match(ADDITIONAL_CHARGES_CLAUSE, /additional charges beyond the \$100 passport/);
-  assert.equal(POLICY_VERSION, '2026-12-26-standard-v2');
+  assert.equal(POLICY_VERSION, '2026-12-26-standard-v3');
   assert.match(POLICY_DETAILS.pickup, /JBL SoHo, Feb 10–15, 2027/);
+  assert.match(POLICY_DETAILS.shipping, /free local pickup \(total \$100\).*\$15 \(total \$115\)/);
+  assert.match(policyHtml(), /must match the checkout choice/);
   assert.match(POLICY_DETAILS.pickup, /hours will be confirmed by email/);
-  assert.match(POLICY_DETAILS.shipping, /\$15.*tracked shipping with signature/);
+  assert.match(POLICY_DETAILS.shipping, /tracked shipping with signature for \$15/);
   assert.match(POLICY_DETAILS.shipping, /Order by Feb 1, 2027.*pickup only/);
   assert.match(POLICY_DETAILS.support, /alexanderevansco@gmail\.com.*2 business days/);
   assert.doesNotMatch(policyHtml(), /TO BE CONFIRMED BEFORE SALE/);

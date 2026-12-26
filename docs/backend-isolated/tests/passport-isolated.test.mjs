@@ -293,3 +293,16 @@ test('reserve: empty/invalid email rejected before sheet access', () => {
   assert.match(passportGs, /Email: email,/);
   assert.doesNotMatch(passportGs, /Email: d\.email \|\| ''/);
 });
+
+test('shipping checkout sandbox: pickup/ship totals, mismatch, refund, duplicate logic', () => {
+  const pickup = L.logicValidateStripeSession_(goodSession({ total_details:{amount_shipping:0} }), expected);
+  assert.equal(pickup.checkoutFulfillment, 'Pickup');
+  const ship = L.logicValidateStripeSession_(goodSession({ amount_total:11500,total_details:{amount_shipping:1500},shipping_details:{name:'Buyer',address:{line1:'1 Test St',city:'Brooklyn',state:'NY',postal_code:'11231',country:'US'}} }), expected);
+  assert.equal(ship.ok,true); assert.equal(ship.checkoutFulfillment,'Ship');
+  assert.equal(L.logicValidateStripeSession_(goodSession({amount_total:11500,total_details:{amount_shipping:0}}),expected).error,'amount_mismatch');
+  assert.equal(L.logicFulfillmentMatchesCheckout_({CheckoutFulfillment:'Pickup'},'Ship').ok,false);
+  assert.equal(L.logicValidateRefundCharge_({livemode:false,amount:11500,amount_refunded:11500},11500).ok,true);
+  assert.equal(L.logicValidateRefundCharge_({livemode:false,amount:11500,amount_refunded:10000},11500).partial,true);
+  assert.equal(L.logicReconcileDecision_(goodSession({amount_total:11500}),paidRow(20,{StripeSessionId:'cs_test_good',CheckoutFulfillment:'Ship'})).reason,'already_paid_same_session');
+  assert.match(L.v2EmailHtml_('recovery',{OrderReference:'AEX-TEST-ABC123',CheckoutFulfillment:'Pickup',ShippingFee:0,CheckoutTotal:100}),/Free local pickup/);
+});
