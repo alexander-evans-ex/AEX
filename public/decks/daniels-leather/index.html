@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Daniel's Leather — Exclusive Showcase. Thirty years of New York leather, five productions with Alexander Evans Experience, and the closing show to come — “AYNILAL” (All You Need Is Love and Leather), Sunday, February 14, 2027." />
+<link rel="icon" href="data:," />
+<title>Daniel's Leather — Exclusive Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --black:#070707; --ink:#0d0d0c; --panel:#121210; --panel2:#171714;
+    --line:#2a2a26; --gold:#c9a227; --gold-soft:#e3c766;
+    --white:#f5f2ea; --grey:#a9a499; --grey-dim:#7d7a72;
+    --cond:'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --body:'Barlow', 'Helvetica Neue', Arial, sans-serif;
+    --mono:'Space Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;background:var(--black);color:var(--white);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:var(--gold-soft)}
+  button,[role="button"],select,summary,label.filebtn{min-height:2.25rem}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* ---------- progress + top bar ---------- */
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);width:0;z-index:60}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,7,7,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1240px;margin:0 auto;padding:.55rem 1.1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .brand{font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:1.02rem;color:var(--white);text-decoration:none;white-space:nowrap}
+  .brand em{font-style:normal;color:var(--gold)}
+  .topnav{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+  .topnav a{color:var(--grey);text-decoration:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem .5rem;display:inline-flex;align-items:center}
+  .topnav a:hover,.topnav a.active{color:var(--gold-soft)}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#0a0a09;font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.95rem;padding:.55rem 1.05rem;border:1px solid var(--gold);text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--gold-soft)}
+  .btn.ghost{background:transparent;color:var(--gold-soft)}
+  .btn.ghost:hover{border-color:var(--gold-soft);color:#fff}
+
+  /* ---------- shared ---------- */
+  .wrap{max-width:1240px;margin:0 auto;padding:0 1.1rem}
+  section{scroll-margin-top:84px}
+  .label{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .9rem}
+  .label.grey{color:var(--grey-dim)}
+  h1,h2,h3{font-family:var(--cond);text-transform:uppercase;line-height:.95;margin:0;font-weight:700}
+  .rule{width:64px;height:3px;background:var(--gold);margin:1.1rem 0}
+  .lede{color:#ddd8cc;max-width:62ch}
+  .muted{color:var(--grey)}
+  .reveal{opacity:1}
+  .reveal.in{animation:fadeUp .6s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .reveal.in{animation:none} }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.08) 34%,rgba(0,0,0,.38) 62%,rgba(0,0,0,.93) 100%)}
+  .hero-in{position:relative;width:100%;padding:7.5rem 0 2.2rem}
+  .hero h1{font-size:clamp(3.4rem,11vw,8.2rem);letter-spacing:.01em;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+  .hero h1 .thin{display:block;font-weight:500;font-size:.38em;letter-spacing:.34em;color:var(--gold-soft)}
+  .hero .sub{font-family:var(--cond);font-size:clamp(1.3rem,3vw,1.9rem);font-weight:500;letter-spacing:.04em;margin:.4rem 0 0}
+  .hero .meta{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;color:#cfccc2;text-transform:uppercase;margin-top:.7rem}
+  .hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.22);margin-top:2.4rem}
+  .stat{padding:1rem .9rem 0 0}
+  .stat b{display:block;font-family:var(--cond);font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;color:#fff;line-height:1}
+  .stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#c9c5b8}
+  @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr);row-gap:1rem} }
+
+  /* ---------- email strip ---------- */
+  .emailstrip{border-bottom:1px solid var(--line);background:var(--ink)}
+  .emailstrip .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+  .emailstrip p{margin:0;color:var(--grey);font-size:.95rem;flex:1 1 320px}
+  .emailstrip p strong{color:var(--white);font-weight:600}
+
+  /* ---------- label section ---------- */
+  .section-pad{padding:5.2rem 0}
+  .split{display:grid;grid-template-columns:1.25fr .75fr;gap:2.6rem;align-items:start}
+  @media (max-width:860px){ .split{grid-template-columns:1fr} }
+  h2.big{font-size:clamp(2.4rem,6vw,4.2rem)}
+  .worklist{margin-top:2rem;border-top:1px solid var(--line)}
+  .workrow{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.72rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+  .workrow .n{font-family:var(--cond);font-weight:600;font-size:1.25rem;letter-spacing:.05em;color:var(--white);text-transform:uppercase}
+  .workrow .d{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+  a.workrow:hover .n{color:var(--gold-soft)}
+  .sideimg{width:100%;height:100%;min-height:420px;object-fit:cover;object-position:center 18%}
+  figure{margin:0}
+  figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--grey-dim);text-transform:uppercase;padding-top:.55rem}
+
+  /* ---------- five shows index ---------- */
+  .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;margin-top:2.2rem}
+  @media (max-width:1020px){ .cards{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:640px){ .cards{grid-template-columns:repeat(2,1fr)} }
+  .card{text-decoration:none;background:var(--panel);border:1px solid var(--line);display:block}
+  .card img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 15%}
+  .card .cb{padding:.8rem .85rem 1rem}
+  .card .no{font-family:var(--mono);font-size:.66rem;color:var(--gold);letter-spacing:.16em}
+  .card h3{font-size:1.28rem;margin-top:.3rem;color:var(--white)}
+  .card .dt{font-family:var(--mono);font-size:.68rem;color:var(--grey);letter-spacing:.08em;margin-top:.25rem}
+  .card:hover{border-color:var(--gold)}
+
+  /* ---------- show sections ---------- */
+  .show{border-top:1px solid var(--line);padding:4.6rem 0 4.2rem}
+  .show-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+  .show-head .no-big{font-family:var(--cond);font-weight:700;font-size:clamp(3rem,7vw,5rem);color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:.85}
+  .show h2{font-size:clamp(2.5rem,6.5vw,4.6rem)}
+  .show .date{font-family:var(--mono);color:var(--gold);letter-spacing:.16em;font-size:.8rem;text-transform:uppercase;margin-top:.55rem}
+  .show .line{font-size:1.13rem;color:#ddd8cc;max-width:56ch;margin:1rem 0 0}
+  .gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:.9rem;margin-top:2rem}
+  .gallery button{padding:0;border:0;background:none;cursor:zoom-in;width:100%}
+  .gallery img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+  .gallery .g-hero{grid-row:span 2}
+  .gallery .g-hero img{aspect-ratio:4/5.1}
+  .gallery .g-sm img{aspect-ratio:4/3.05}
+  @media (max-width:760px){
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery .g-hero{grid-column:span 2;grid-row:auto}
+    .gallery .g-hero img{aspect-ratio:4/3.4}
+    .gallery .g-sm img{aspect-ratio:3/3.6}
+  }
+  /* film slot */
+  .film{margin-top:.9rem;background:#000;border:1px solid var(--line);position:relative}
+  .film .frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+  .film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:.42;filter:saturate(.85)}
+  .film .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;padding:1rem}
+  .playring{width:64px;height:64px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .playring svg{margin-left:4px}
+  .film .ft{font-family:var(--cond);font-weight:700;font-size:clamp(1.3rem,3.4vw,1.9rem);letter-spacing:.12em;text-transform:uppercase}
+  .film .fs{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:#cfccc2;text-transform:uppercase;max-width:52ch}
+  .film video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+  .film .bar{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:.7rem .9rem;border-top:1px solid var(--line);background:var(--panel)}
+  .film .bar .note{font-size:.86rem;color:var(--grey);flex:1 1 260px;margin:0}
+  .filebtn{display:inline-flex;align-items:center;border:1px solid var(--gold);color:var(--gold-soft);font-family:var(--cond);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.9rem;padding:.5rem .95rem;cursor:pointer;background:transparent}
+  .filebtn:hover{color:#fff;border-color:var(--gold-soft)}
+  .film input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  /* published films */
+  .films{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.9rem}
+  @media (max-width:760px){ .films{grid-template-columns:1fr} }
+  .film-real{background:#000;border:1px solid var(--line)}
+  .film-real video{width:100%;height:auto;display:block;background:#000;aspect-ratio:1080/600}
+  .film-real .cap{display:flex;justify-content:space-between;gap:1rem;padding:.65rem .9rem;background:var(--panel);font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .film-real .cap b{color:var(--gold-soft);font-weight:700}
+
+  /* ---------- celebs ---------- */
+  .celebs{display:grid;grid-template-columns:repeat(5,1fr);gap:.9rem;margin-top:2.2rem}
+  @media (max-width:1020px){ .celebs{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:640px){ .celebs{grid-template-columns:repeat(2,1fr)} }
+  .celeb img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%}
+  .celeb .cn{font-family:var(--cond);font-weight:600;font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;padding-top:.6rem}
+
+  /* ---------- room / next bands ---------- */
+  .band{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+  .band .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .band .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 22%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.25))}
+  .band-in{position:relative;padding:5.5rem 0;max-width:640px}
+  .band p.big{font-size:1.25rem;color:#e8e4d8;max-width:48ch}
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+  .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(201,162,39,.65);color:var(--gold-soft);padding:.5rem .8rem}
+  /* closing show plan */
+  #next .band-in{max-width:720px}
+  #next h2.big{font-size:clamp(3rem,8vw,5.6rem)}
+  #next .subtitle{font-family:var(--cond);font-weight:500;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:.05em;text-transform:uppercase;color:var(--gold-soft);margin:.55rem 0 0}
+  #next .feature{margin:1.9rem 0 0;max-width:460px}
+  #next .feature img{width:100%;aspect-ratio:956/1039;object-fit:cover;border:1px solid rgba(255,255,255,.28)}
+  .showdate{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin:1rem 0 0}
+  .plan{list-style:none;margin:1.7rem 0 0;padding:0;border-top:1px solid rgba(255,255,255,.24)}
+  .plan li{position:relative;padding:.85rem 0 .85rem 1.35rem;border-bottom:1px solid rgba(255,255,255,.16);color:#ece8dc;font-size:1.03rem;line-height:1.45}
+  .plan li::before{content:"";position:absolute;left:0;top:1.28rem;width:7px;height:7px;background:var(--gold)}
+
+  /* ---------- passport ---------- */
+  #passport{border-top:1px solid var(--line);background:radial-gradient(900px 520px at 82% 18%,rgba(201,162,39,.13),transparent 62%),var(--ink)}
+  .passport-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3rem;align-items:center}
+  @media (max-width:860px){ .passport-grid{grid-template-columns:1fr} }
+  #passport h2.big{font-size:clamp(2.7rem,6.5vw,4.8rem)}
+  .benefits{list-style:none;margin:1.8rem 0 0;padding:0;border-top:1px solid var(--line)}
+  .benefits li{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);color:#ddd8cc}
+  .benefits b{font-family:var(--cond);font-size:1.12rem;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-soft)}
+  @media (max-width:560px){ .benefits li{grid-template-columns:1fr;gap:.15rem} }
+  .passport-cta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.7rem}
+  .passport-note{font-size:.92rem;color:var(--grey);max-width:52ch;margin:1rem 0 0}
+  .passport-samples{display:grid;gap:1.4rem}
+  .passport-samples figure img.sample-photo{width:100%;aspect-ratio:1240/985;object-fit:cover;border:1px solid var(--line)}
+  /* sample sponsor page, styled after the book's own engraved pages */
+  .sample-page{position:relative;background:linear-gradient(160deg,#f6efdc,#ece1c6);color:#1d2a52;border:1px solid #cbbd93;box-shadow:22px 26px 54px rgba(0,0,0,.55);padding:1.35rem 1.5rem 1.45rem;overflow:hidden}
+  .sample-page::before{content:"";position:absolute;inset:9px;border:1px solid rgba(29,42,82,.4);pointer-events:none}
+  .sample-page .sp-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(29,42,82,.35);padding-bottom:.7rem}
+  .sample-page .sp-ae{font-family:Georgia,'Times New Roman',serif;font-size:1.9rem;line-height:1;letter-spacing:-.04em}
+  .sample-page .sp-house{font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;line-height:1.7}
+  .sample-page .sp-pageno{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+  .sample-page .sp-brand{font-family:var(--cond);font-weight:700;font-size:clamp(2.1rem,5.4vw,3.1rem);line-height:.95;text-transform:uppercase;text-align:center;margin:1.15rem 0 0}
+  .sample-page .sp-offer{text-align:center;font-size:.98rem;color:#3c4668;margin:.55rem auto 0;max-width:42ch}
+  .sample-page .sp-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin-top:1.25rem}
+  .stamp-zone{position:relative;width:128px;height:128px;flex:0 0 auto;border:2px dashed rgba(29,42,82,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(29,42,82,.62);line-height:1.6;padding:.6rem}
+  .ink-stamp{position:absolute;inset:7px;border:3px double rgba(154,32,32,.82);border-radius:50%;color:rgba(154,32,32,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-family:var(--mono);font-size:.56rem;letter-spacing:.13em;text-transform:uppercase;line-height:1.55;background:#f3ead2}
+  .ink-stamp b{font-family:var(--cond);font-size:1.02rem;letter-spacing:.1em}
+  .sp-qr{text-align:center}
+  .sp-qr img{width:112px;height:112px;background:#fff;border:1px solid rgba(29,42,82,.35);padding:5px;margin:0 auto}
+  .sp-qr span{display:block;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;margin-top:.45rem;color:#3c4668;line-height:1.6}
+  @media (max-width:420px){ .stamp-zone{width:112px;height:112px} .sp-qr img{width:96px;height:96px} }
+
+  /* ---------- producers ---------- */
+  .prod{display:grid;grid-template-columns:.85fr 1.15fr;gap:2.6rem;align-items:start}
+  @media (max-width:860px){ .prod{grid-template-columns:1fr} }
+  .prod img.pimg{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%}
+  .person{padding:1.3rem 0;border-bottom:1px solid var(--line)}
+  .person:first-of-type{padding-top:.2rem}
+  .person h3{font-size:1.9rem}
+  .person .role{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin:.35rem 0 .6rem}
+  .person p{margin:0;color:#ddd8cc;max-width:58ch}
+  blockquote{margin:1rem 0 0;padding:0;font-family:var(--cond);font-size:1.45rem;font-weight:500;line-height:1.25;color:var(--gold-soft)}
+
+  /* ---------- close ---------- */
+  .close{padding:5.5rem 0 3rem;border-top:1px solid var(--line);text-align:left}
+  .close h2{font-size:clamp(3rem,9vw,6.5rem)}
+  .close .site{font-family:var(--cond);font-weight:700;font-size:1.6rem;letter-spacing:.06em}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2.4rem}
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr} }
+  .contact{background:var(--panel);border:1px solid var(--line);padding:1.1rem 1.15rem}
+  .contact .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+  .contact .v{font-family:var(--cond);font-weight:600;font-size:1.3rem;margin-top:.45rem;line-height:1.15}
+  .contact p{margin:.45rem 0 0;color:var(--grey);font-size:.92rem}
+  .contact a{word-break:break-all}
+  footer{border-top:1px solid var(--line);padding:1.4rem 0 2.2rem;color:var(--grey-dim);font-size:.85rem}
+  footer .wrap{display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+
+  /* ---------- lightbox ---------- */
+  dialog#lightbox{border:1px solid var(--line);background:#000;padding:0;max-width:min(94vw,980px);width:100%}
+  dialog#lightbox::backdrop{background:rgba(0,0,0,.88)}
+  dialog#lightbox img{width:100%;max-height:78vh;object-fit:contain;background:#000}
+  .lb-bar{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;background:var(--panel)}
+  .lb-bar .cap{flex:1;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+  .lb-bar button{background:transparent;border:1px solid var(--line);color:var(--white);font-family:var(--cond);font-weight:600;letter-spacing:.08em;padding:.5rem .9rem;cursor:pointer;text-transform:uppercase}
+  .lb-bar button:hover{border-color:var(--gold);color:var(--gold-soft)}
+
+  @media print{
+    .topbar,.progress,.hero-actions,.film .bar,.emailstrip .btn{display:none !important}
+    body{background:#000}
+    .hero{min-height:auto}
+    section,.show{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">DANIEL'S LEATHER <em>· EXCLUSIVE</em></a>
+    <nav class="topnav" aria-label="Deck sections">
+      <a href="#label">The Label</a>
+      <a href="#shows">Five Shows</a>
+      <a href="#show-newyorker">01</a>
+      <a href="#show-snowbeach">02</a>
+      <a href="#show-anniversary">03</a>
+      <a href="#show-city">04</a>
+      <a href="#show-requiem">05</a>
+      <a href="#worn">Worn By</a>
+      <a href="#room">The Room</a>
+      <a href="#next">Next</a>
+      <a href="#passport">Passport</a>
+      <a href="#producers">Producers</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= COVER ================= -->
+<section class="hero" id="top">
+  <img class="bg" src="asset:04bf531a7c" alt="Model walking the Daniel's Leather 30th Anniversary runway in a green and tan shearling coat and matching trapper hat, audience seated either side" />
+  <div class="shade"></div>
+  <div class="hero-in wrap">
+    <p class="label">Daniel's Leather · Exclusive Showcase</p>
+    <h1><span class="thin">The Exclusive Deck</span>Daniel's<br />Leather</h1>
+    <p class="sub">Thirty years of New York leather.</p>
+    <p class="meta">Est. 1995 · Orchard Street, NYC — Five productions with Alexander Evans Experience</p>
+    <div class="hero-actions">
+      <a class="btn" href="#shows">See the five shows</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1995</b><span>Est. Orchard Street</span></div>
+      <div class="stat"><b>30 yrs</b><span>Of New York leather</span></div>
+      <div class="stat"><b>5</b><span>Productions with AEEX</span></div>
+      <div class="stat"><b>Feb 14 ’27</b><span>AYNILAL — All You Need Is Love and Leather, the closing show</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE LABEL ================= -->
+<section class="section-pad" id="label">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="label">The Label</p>
+      <h2 class="big">Est. 1995.<br />Orchard Street, NYC.</h2>
+      <div class="rule"></div>
+      <p class="lede">Custom leather, shearling, and furs — cut for the individual, worn by the culture. Three decades on Orchard Street made Daniel's Leather the name New York calls when the moment has to look like something.</p>
+      <p class="label grey" style="margin-top:2.2rem">Five productions with Alexander Evans Experience</p>
+      <div class="worklist">
+        <a class="workrow" href="#show-newyorker"><span class="n">The New Yorker</span><span class="d">FEB 10, 2024</span></a>
+        <a class="workrow" href="#show-snowbeach"><span class="n">Snow Beach</span><span class="d">SEP 5, 2024</span></a>
+        <a class="workrow" href="#show-anniversary"><span class="n">30th Anniversary</span><span class="d">FEB 9, 2025</span></a>
+        <a class="workrow" href="#show-city"><span class="n">We Run the City</span><span class="d">SEP 12, 2025</span></a>
+        <a class="workrow" href="#show-requiem"><span class="n">Golden Requiem</span><span class="d">FEB 15, 2026</span></a>
+      </div>
+    </div>
+    <figure class="reveal">
+      <img class="sideimg" src="asset:2fe4812db8" alt="Three models backstage in Daniel's Leather fur coats — orange fox fur coat and yellow sunglasses in front, a woman in the middle, a man in a white and grey fur coat behind" />
+      <figcaption>The New Yorker · February 2024</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= FIVE SHOWS INDEX ================= -->
+<section class="section-pad" id="shows" style="padding-top:1rem">
+  <div class="wrap">
+    <p class="label">Produced by Alexander Evans Experience</p>
+    <h2 class="big">Five Shows.</h2>
+    <p class="lede" style="margin-top:1rem">Two years, five productions — each built with its own language and landscape for the collection. Open a show for its full spread and its film.</p>
+    <div class="cards">
+      <a class="card reveal" href="#show-newyorker"><img src="asset:e2c79ff13f" alt="The New Yorker — Daniel's Leather look" loading="lazy" /><div class="cb"><div class="no">SHOW 01</div><h3>The New Yorker</h3><div class="dt">Feb 10, 2024</div><div class="dt" style="color:var(--gold-soft)">▶ 2 films — watch in the show</div></div></a>
+      <a class="card reveal" href="#show-snowbeach"><img src="asset:684625f8fe" alt="Snow Beach — model in a dark fur coat against a tropical backdrop" loading="lazy" /><div class="cb"><div class="no">SHOW 02</div><h3>Snow Beach</h3><div class="dt">Sep 5, 2024</div><div class="dt" style="color:var(--gold-soft)">▶ 1 film — watch in the show</div></div></a>
+      <a class="card reveal" href="#show-anniversary"><img src="asset:6e2484eb61" alt="30th Anniversary — Daniel's Leather runway look" loading="lazy" /><div class="cb"><div class="no">SHOW 03</div><h3>30th Anniversary</h3><div class="dt">Feb 9, 2025</div><div class="dt" style="color:var(--gold-soft)">▶ 1 film — watch in the show</div></div></a>
+      <a class="card reveal" href="#show-city"><img src="asset:134f24a0df" alt="We Run the City — Daniel's Leather presentation look" loading="lazy" /><div class="cb"><div class="no">SHOW 04</div><h3>We Run the City</h3><div class="dt">Sep 12, 2025</div><div class="dt" style="color:var(--gold-soft)">▶ 1 film — watch in the show</div></div></a>
+      <a class="card reveal" href="#show-requiem"><img src="asset:a2a3acf3a7" alt="Golden Requiem — Daniel's Leather runway look in a gilded hall" loading="lazy" /><div class="cb"><div class="no">SHOW 05</div><h3>Golden Requiem</h3><div class="dt">Feb 15, 2026</div><div class="dt" style="color:var(--gold-soft)">▶ 1 film — watch in the show</div></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOW 01 ================= -->
+<section class="show" id="show-newyorker" data-show="The New Yorker">
+  <div class="wrap">
+    <div class="show-head reveal">
+      <div>
+        <p class="label">Show 01 of Five · Produced by Alexander Evans Experience</p>
+        <h2>The New Yorker</h2>
+        <p class="date">February 10, 2024</p>
+      </div>
+      <div class="no-big" aria-hidden="true">01</div>
+    </div>
+    <p class="line reveal">Where it started — the first Daniel's Leather production with AEEX, February 2024. The collection, portrait by portrait.</p>
+    <div class="gallery reveal">
+      <button class="g-hero" data-full="asset:e2c79ff13f" data-cap="The New Yorker — February 10, 2024"><img src="asset:e2c79ff13f" alt="Model in a floor-length powder-blue hooded shearling coat, The New Yorker show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:2fe4812db8" data-cap="The New Yorker — February 10, 2024"><img src="asset:2fe4812db8" alt="Three models backstage in Daniel's Leather fur coats, The New Yorker show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:e19764af8d" data-cap="The New Yorker — February 10, 2024"><img src="asset:e19764af8d" alt="Daniel's Leather look from The New Yorker show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:85d0743f39" data-cap="The New Yorker — February 10, 2024"><img src="asset:85d0743f39" alt="Daniel's Leather detail look, The New Yorker show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:ea76925b07" data-cap="The New Yorker — February 10, 2024"><img src="asset:ea76925b07" alt="Daniel's Leather look from The New Yorker show" loading="lazy" /></button>
+    </div>
+    <div class="films reveal">
+      <div class="film-real">
+        <video controls playsinline preload="metadata" poster="asset:b7c2251021" src="asset:8326984b30" style="aspect-ratio:1080/1348" aria-label="The New Yorker highlight reel — opens with the DLNYC NYFW 2024 title card, then backstage and runway fur looks, closing on the DLNYC logo"></video>
+        <div class="cap"><span><b>Film 01</b> · The New Yorker — Highlight Reel</span><span>0:33</span></div>
+      </div>
+      <div class="film-real">
+        <video controls playsinline preload="metadata" poster="asset:7d01f913fa" src="asset:b5c982f01c" style="aspect-ratio:480/848" aria-label="The New Yorker full film — backstage prep and makeup, fittings against the white wall, the runway including the turquoise gown with the fur stole, the finale, and Daniel taking the bow at the end"></video>
+        <div class="cap"><span><b>Film 02</b> · The New Yorker — Full Film</span><span>1:02</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOW 02 ================= -->
+<section class="show" id="show-snowbeach" data-show="Snow Beach">
+  <div class="wrap">
+    <div class="show-head reveal">
+      <div>
+        <p class="label">Show 02 of Five · Produced by Alexander Evans Experience</p>
+        <h2>Snow Beach</h2>
+        <p class="date">September 5, 2024</p>
+      </div>
+      <div class="no-big" aria-hidden="true">02</div>
+    </div>
+    <p class="line reveal">Fur and leather against a tropical landscape — the second production took the label somewhere it had never shown before.</p>
+    <div class="gallery reveal">
+      <button class="g-hero" data-full="asset:684625f8fe" data-cap="Snow Beach — September 5, 2024"><img src="asset:684625f8fe" alt="Model in a deep burgundy fur coat against palm greenery, Snow Beach show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:dae2155b6a" data-cap="Snow Beach — September 5, 2024"><img src="asset:dae2155b6a" alt="Daniel's Leather fur look, Snow Beach show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:c59be5de40" data-cap="Snow Beach — September 5, 2024"><img src="asset:c59be5de40" alt="Daniel's Leather look in the tropical Snow Beach setting" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:b464c6787f" data-cap="Snow Beach — September 5, 2024"><img src="asset:b464c6787f" alt="Daniel's Leather look, Snow Beach show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:684625f8fe" data-cap="Snow Beach — September 5, 2024"><img src="asset:684625f8fe" alt="Daniel's Leather look, Snow Beach show" loading="lazy" /></button>
+    </div>
+    <div class="films reveal">
+      <div class="film-real">
+        <video controls playsinline preload="metadata" poster="asset:3d0f9806fc" src="asset:f3d3afddf1" style="aspect-ratio:1072/596" aria-label="Snow Beach highlight film — opens with the Daniel's Leather NYFW 2024 title over the skyline, then aerials of the outdoor venue, the DJ, runway walks through the palms, and the disco ball"></video>
+        <div class="cap"><span><b>Film 01</b> · Snow Beach — Highlight Film</span><span>0:43</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOW 03 ================= -->
+<section class="show" id="show-anniversary" data-show="30th Anniversary">
+  <div class="wrap">
+    <div class="show-head reveal">
+      <div>
+        <p class="label">Show 03 of Five · Produced by Alexander Evans Experience</p>
+        <h2>30th Anniversary</h2>
+        <p class="date">February 9, 2025</p>
+      </div>
+      <div class="no-big" aria-hidden="true">03</div>
+    </div>
+    <p class="line reveal">Thirty years of Daniel's Leather. The anniversary show — a full runway production marking three decades on Orchard Street.</p>
+    <div class="gallery reveal">
+      <button class="g-hero" data-full="asset:6e2484eb61" data-cap="30th Anniversary — February 9, 2025"><img src="asset:6e2484eb61" alt="Daniel's Leather runway look, 30th Anniversary show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:f2803444b5" data-cap="30th Anniversary — February 9, 2025"><img src="asset:f2803444b5" alt="Daniel's Leather look, 30th Anniversary show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:6934b94597" data-cap="30th Anniversary — February 9, 2025"><img src="asset:6934b94597" alt="Daniel's Leather look, 30th Anniversary show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:0634318e96" data-cap="30th Anniversary — February 9, 2025"><img src="asset:0634318e96" alt="Daniel's Leather look, 30th Anniversary show" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:04bf531a7c" data-cap="30th Anniversary — February 9, 2025 · On the runway"><img src="asset:04bf531a7c" alt="Model on the runway in a green and tan shearling coat, 30th Anniversary show" loading="lazy" /></button>
+    </div>
+    <div class="films reveal">
+      <div class="film-real">
+        <video controls playsinline preload="metadata" poster="asset:a5484d67d9" src="asset:5a63847cf0" style="aspect-ratio:1080/608" aria-label="30th Anniversary full film — opens with the DLNYC title card, Daniel greeting guests among the racks, the ESTD 1995 storefront, runway walks against the NYC skyline backdrop, backstage hair, the full finale of fur looks, and Daniel's bow at the end"></video>
+        <div class="cap"><span><b>Film 01</b> · 30th Anniversary — Full Film</span><span>1:31</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOW 04 ================= -->
+<section class="show" id="show-city" data-show="We Run the City">
+  <div class="wrap">
+    <div class="show-head reveal">
+      <div>
+        <p class="label">Show 04 of Five · Produced by Alexander Evans Experience</p>
+        <h2>We Run the City</h2>
+        <p class="date">September 12, 2025</p>
+      </div>
+      <div class="no-big" aria-hidden="true">04</div>
+    </div>
+    <p class="line reveal">The label brought into the room — an intimate presentation, the collection up close with the city around it.</p>
+    <div class="gallery reveal">
+      <button class="g-hero" data-full="asset:134f24a0df" data-cap="We Run the City — September 12, 2025"><img src="asset:134f24a0df" alt="Daniel's Leather presentation look, We Run the City" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:fd66514ae8" data-cap="We Run the City — September 12, 2025"><img src="asset:fd66514ae8" alt="Daniel's Leather look up close, We Run the City presentation" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:e5274f4bee" data-cap="We Run the City — September 12, 2025"><img src="asset:e5274f4bee" alt="Daniel's Leather look, We Run the City presentation" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:f302972005" data-cap="We Run the City — September 12, 2025"><img src="asset:f302972005" alt="Daniel's Leather look, We Run the City presentation" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:134f24a0df" data-cap="We Run the City — September 12, 2025"><img src="asset:134f24a0df" alt="Daniel's Leather look, We Run the City" loading="lazy" /></button>
+    </div>
+    <div class="films reveal">
+      <div class="film-real">
+        <video controls playsinline preload="metadata" poster="asset:d0be58a3d0" src="asset:05e5ce35de" style="aspect-ratio:848/644" aria-label="We Run the City highlight reel — opens with the DLNYC title card, then backstage, runway, and finale"></video>
+        <div class="cap"><span><b>Film 01</b> · We Run the City — Highlight Reel</span><span>0:28</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOW 05 ================= -->
+<section class="show" id="show-requiem" data-show="Golden Requiem">
+  <div class="wrap">
+    <div class="show-head reveal">
+      <div>
+        <p class="label">Show 05 of Five · Produced by Alexander Evans Experience</p>
+        <h2>Golden Requiem</h2>
+        <p class="date">February 15, 2026</p>
+      </div>
+      <div class="no-big" aria-hidden="true">05</div>
+    </div>
+    <p class="line reveal">The fifth production — Daniel's Leather in a gilded hall, the most recent chapter of the run.</p>
+    <div class="gallery reveal">
+      <button class="g-hero" data-full="asset:a2a3acf3a7" data-cap="Golden Requiem — February 15, 2026"><img src="asset:a2a3acf3a7" alt="Daniel's Leather runway look in a gilded hall, Golden Requiem" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:d50a39d303" data-cap="Golden Requiem — February 15, 2026"><img src="asset:d50a39d303" alt="Daniel's Leather look, Golden Requiem" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:de8a23f947" data-cap="Golden Requiem — February 15, 2026"><img src="asset:de8a23f947" alt="Daniel's Leather look, Golden Requiem" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:6ee4a9d865" data-cap="Golden Requiem — February 15, 2026"><img src="asset:6ee4a9d865" alt="Golden Requiem runway and audience" loading="lazy" /></button>
+      <button class="g-sm" data-full="asset:a588667641" data-cap="Golden Requiem — February 15, 2026 · The walk"><img src="asset:a588667641" alt="Model walking the Golden Requiem runway" loading="lazy" /></button>
+    </div>
+    <div class="films reveal">
+      <div class="film-real">
+        <video controls playsinline preload="metadata" poster="asset:00f2ff67ae" src="asset:2c926b1588" style="aspect-ratio:1080/778" aria-label="Golden Requiem full runway film — the gold-trim ballroom with the black-and-white checkered floor and mirrored wall, models coming down the grand black marble staircase, fur coats throughout"></video>
+        <div class="cap"><span><b>Film 01</b> · Golden Requiem — Full Film</span><span>1:14</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ON THEIR BACKS ================= -->
+<section class="section-pad" id="worn" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <p class="label">Worn by the Culture</p>
+    <h2 class="big">On Their Backs.</h2>
+    <p class="lede" style="margin-top:1rem">Artists, creators, and athletes who made Daniel's Leather part of their own expression. The five pictured here lead a wider Daniel's Leather clientele — from Nas and Usher to Angel Reese.</p>
+    <div class="celebs">
+      <div class="celeb reveal"><img src="asset:3b340215e0" alt="Playboi Carti wearing Daniel's Leather" loading="lazy" /><div class="cn">Playboi Carti</div></div>
+      <div class="celeb reveal"><img src="asset:932f7c2a79" alt="Mary J. Blige wearing Daniel's Leather" loading="lazy" /><div class="cn">Mary J. Blige</div></div>
+      <div class="celeb reveal"><img src="asset:483214c1e7" alt="Cardi B wearing Daniel's Leather" loading="lazy" /><div class="cn">Cardi B</div></div>
+      <div class="celeb reveal"><img src="asset:212ce97496" alt="Kai Cenat wearing Daniel's Leather" loading="lazy" /><div class="cn">Kai Cenat</div></div>
+      <div class="celeb reveal"><img src="asset:e165939904" alt="Kim Kardashian wearing Daniel's Leather" loading="lazy" /><div class="cn">Kim Kardashian</div></div>
+    </div>
+    <p class="muted" style="font-size:.85rem;margin-top:1.4rem">Photos: Daniel's Leather</p>
+  </div>
+</section>
+
+<!-- ================= THE ROOM ================= -->
+<section class="band" id="room">
+  <img class="bgimg" src="asset:6ee4a9d865" alt="Audience seated along the runway at a Daniel's Leather production, cameras up" loading="lazy" />
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="band-in reveal">
+      <p class="label">The Audience</p>
+      <h2 class="big">The Room.</h2>
+      <p class="big">Buyers. Press. Influencers. Stylists. Musicians. Athletes. The people who decide what the city wears next — in the room, cameras up, before the rest of the world sees it.</p>
+      <div class="tags">
+        <span class="tag">Buyers</span><span class="tag">Press</span><span class="tag">Influencers</span><span class="tag">Stylists</span><span class="tag">Musicians</span><span class="tag">Athletes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section class="band" id="next">
+  <img class="bgimg" src="asset:a588667641" alt="Model walking the runway at Golden Requiem — the most recent Daniel's Leather production" loading="lazy" style="object-position:center 22%" />
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="band-in reveal">
+      <p class="label">Next · The Sixth Production</p>
+      <h2 class="big">AYNILAL</h2>
+      <p class="subtitle">All You Need Is Love and Leather</p>
+      <p class="showdate">Daniel's Leather · Sunday, February 14, 2027</p>
+      <figure class="feature">
+        <img src="asset:e963681c94" alt="A couple in matching Daniel's Leather fur coats at night — the AYNILAL look" loading="lazy" />
+        <figcaption>AYNILAL · Daniel's Leather</figcaption>
+      </figure>
+      <ul class="plan">
+        <li>Daniel's Leather closes Alexander Evans Experience's February week — five shows, Feb 10–15, New York Fashion Week</li>
+        <li>A full runway production: his collection, his night, the week's final word</li>
+        <li>The room: buyers, press, influencers, stylists, musicians and athletes — the same room that carried his first five shows</li>
+        <li>Professionally filmed and photographed, like every show in this deck</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn" href="#producers">Meet the producers</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PASSPORT ================= -->
+<section class="section-pad" id="passport">
+  <div class="wrap passport-grid">
+    <div class="reveal">
+      <p class="label">The AEEX Passport · For Sponsors &amp; Partners · February 11–15, 2027</p>
+      <h2 class="big">The book already exists.<br />Get your page in it.</h2>
+      <div class="rule"></div>
+      <p class="lede">This isn't a concept looking for a yes — the passport is real, printed, and in hand. Every guest carries it through Fashion Week: black leather cover, their photo inside, and a page for every designer and partner in the week. One of those pages can be yours.</p>
+      <ul class="benefits">
+        <li><b>Your own page</b><span>Designed for your brand inside every passport — your name, your offer, your invitation, carried from show to show all week.</span></li>
+        <li><b>Stamped in person</b><span>Guests come to your moment to get your page stamped. The stamp is the visit — and the keepsake they take home.</span></li>
+        <li><b>Your QR code</b><span>Printed right on your page, sending every holder straight to your offer, your store, or your booking link.</span></li>
+        <li><b>In their hands</b><span>February 11–15, through Daniel's Leather's AYNILAL closing show on February 14 — kept, photographed, and posted long after the lights go down.</span></li>
+      </ul>
+      <div class="passport-cta">
+        <a class="btn" href="mailto:alexanderevansco@gmail.com?subject=Claim%20our%20AEEX%20Passport%20page%20-%20February%202027&amp;body=We%27d%20like%20to%20claim%20our%20page%20in%20the%20AEEX%20Passport%20for%20February%2011%E2%80%9315%2C%202027.">Claim your page</a>
+      </div>
+      <p class="passport-note">Pages are being placed now for February — get on board while yours can still be designed in.</p>
+    </div>
+    <div class="passport-samples reveal">
+      <figure>
+        <img class="sample-photo" src="asset:14bcff922c" alt="The physical Alexander Evans Experience VIP Passport in hand — black cover with the silver AE monogram beside the open book's bearer pages and stamp pages" />
+        <figcaption>Sample — the physical book: cover, bearer pages, stamp pages</figcaption>
+      </figure>
+      <figure>
+        <div class="sample-page" role="img" aria-label="Sample sponsor page for the AEEX Passport — your brand name and offer at the top, a stamp circle stamped for February 2027, and a QR code that scans to claim your page">
+          <div class="sp-head">
+            <span class="sp-ae" aria-hidden="true">AE</span>
+            <span class="sp-house">The Alexander Evans Experience<br />VIP Passport</span>
+            <span class="sp-pageno">Page ___</span>
+          </div>
+          <p class="sp-brand">Your Brand Here</p>
+          <p class="sp-offer">Your offer, your moment, your invitation — designed into the book.</p>
+          <div class="sp-foot">
+            <div class="stamp-zone">Your stamp here
+              <div class="ink-stamp" aria-hidden="true"><b>Stamped</b>AEEX · NYC<br />Feb 11–15 · 2027</div>
+            </div>
+            <div class="sp-qr">
+              <img src="asset:d98ed2712a" alt="QR code — scan to email Alexander Evans Experience and claim your page in the passport" />
+              <span>Scan to claim<br />this page</span>
+            </div>
+          </div>
+        </div>
+        <figcaption>Sample — your page, stamped, with your QR code. This one works: scan it to claim yours</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCERS ================= -->
+<section class="section-pad" id="producers">
+  <div class="wrap">
+    <p class="label">The Minds Behind the Production</p>
+    <h2 class="big">The Producers.</h2>
+    <div class="prod" style="margin-top:2.2rem">
+      <figure class="reveal">
+        <img class="pimg" src="asset:8c8a30a306" alt="Eddy Pyram and Alexandra Hernandez of Alexander Evans Experience, photographed in a gilded hall" loading="lazy" />
+        <figcaption>Alexander Evans Experience</figcaption>
+      </figure>
+      <div class="reveal">
+        <div class="person">
+          <h3>Eddy Pyram</h3>
+          <p class="role">Founder, Alexander Evans Experience</p>
+          <p>Founder, Alexander Evans Experience. Todd Snyder stylist by day, producer by calling — and the designers' liaison to JBL. Nine productions since 2024.</p>
+          <blockquote>“I curate huge productions for the little guy — hands-on and à la carte.”</blockquote>
+        </div>
+        <div class="person">
+          <h3>Alexandra Hernandez</h3>
+          <p class="role">Head of Operations, Alexander Evans Experience</p>
+          <p>Head of Operations, Alexander Evans Experience. Runs the machine behind the magic — from first fitting to final walk.</p>
+        </div>
+        <p class="label grey" style="margin-top:1.6rem">Every Daniel's Leather show since 2024 — produced by Alexander Evans Experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section class="close" id="contact">
+  <div class="wrap">
+    <p class="label">Daniel's Leather</p>
+    <h2>Daniel's<br />Leather.</h2>
+    <div class="rule"></div>
+    <p style="font-family:var(--cond);font-size:1.35rem;font-weight:500;margin:0">Est. 1995 · Orchard Street, New York City</p>
+    <p class="site" style="margin:.6rem 0 0"><a href="https://dl-nyc.com" target="_blank" rel="noopener">dl-nyc.com</a></p>
+    <div class="contact-grid">
+      <div class="contact reveal">
+        <div class="k">The Label</div>
+        <div class="v">Daniel's Leather</div>
+        <p>For collaborations and client inquiries, start at the house site.<br /><a href="https://dl-nyc.com" target="_blank" rel="noopener">dl-nyc.com</a></p>
+      </div>
+      <div class="contact reveal">
+        <div class="k">The Production</div>
+        <div class="v">Alexander Evans Experience</div>
+        <p>Showcase produced by AEEX.<br /><a href="mailto:alexanderevansco@gmail.com">alexanderevansco@gmail.com</a></p>
+      </div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Daniel's Leather — Exclusive Showcase · Est. 1995, Orchard Street, NYC</span>
+    <span>Produced by Alexander Evans Experience</span>
+  </div>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<dialog id="lightbox" aria-label="Photo viewer">
+  <img id="lb-img" alt="" />
+  <div class="lb-bar">
+    <span class="cap" id="lb-cap"></span>
+    <button type="button" id="lb-prev">← Prev</button>
+    <button type="button" id="lb-next">Next →</button>
+    <button type="button" id="lb-close">Close ✕</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  /* progress bar */
+  var prog = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* reveal on scroll */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* active nav */
+  var navLinks = document.querySelectorAll('.topnav a');
+  var map = {};
+  navLinks.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          var link = map[e.target.id];
+          if (link) link.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){ so.observe(s); });
+  }
+
+  /* lightbox */
+  var dlg = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.gallery button[data-full]'));
+  var idx = 0;
+  function openLb(i){
+    idx = (i + shots.length) % shots.length;
+    var b = shots[idx];
+    lbImg.src = b.getAttribute('data-full');
+    lbImg.alt = b.querySelector('img') ? b.querySelector('img').alt : '';
+    lbCap.textContent = b.getAttribute('data-cap') || '';
+    if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
+  }
+  shots.forEach(function(b, i){ b.addEventListener('click', function(){ openLb(i); }); });
+  document.getElementById('lb-close').addEventListener('click', function(){ dlg.close(); });
+  document.getElementById('lb-prev').addEventListener('click', function(){ openLb(idx - 1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ openLb(idx + 1); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+  document.addEventListener('keydown', function(e){
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') openLb(idx - 1);
+    if (e.key === 'ArrowRight') openLb(idx + 1);
+  });
+
+  /* film clip preview — plays a chosen clip in that show's frame, on this device only */
+  document.querySelectorAll('[data-film]').forEach(function(film){
+    var input = film.querySelector('[data-preview]');
+    var frame = film.querySelector('.frame');
+    if (!input || !frame) return;
+    input.addEventListener('change', function(){
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var old = frame.querySelector('video');
+      if (old) { URL.revokeObjectURL(old.src); old.remove(); }
+      var center = frame.querySelector('.center');
+      var poster = frame.querySelector('.poster');
+      if (center) center.style.display = 'none';
+      if (poster) poster.style.display = 'none';
+      var v = document.createElement('video');
+      v.src = URL.createObjectURL(file);
+      v.controls = true; v.autoplay = true; v.playsInline = true;
+      v.setAttribute('aria-label', 'Clip preview');
+      frame.appendChild(v);
+      var note = film.querySelector('.note');
+      if (note) note.innerHTML = '<strong style="color:#fff">Previewing your clip in this frame.</strong> It plays here on this device only — send the file to Eddy and it gets published into the deck for everyone.';
+    });
+  });
+})();
+</script>
+<script src="assets/a0.js"></script><script src="assets/a1.js"></script><script src="assets/a2.js"></script><script src="assets/a3.js"></script><script src="assets/a4.js"></script><script src="assets/a5.js"></script><script src="assets/a6.js"></script><script src="assets/a7.js"></script><script>const A=window.__A||{};document.querySelectorAll("[src^='asset:'],[poster^='asset:']").forEach(e=>{for(const a of["src","poster"]){const v=e.getAttribute(a);if(v&&v.startsWith("asset:"))e.setAttribute(a,A[v.slice(6)]||"")}});</script></body>
+</html>
