@@ -97,6 +97,8 @@
   .row .note{color:var(--ink-soft);font-size:.95rem;margin-left:auto;text-align:right}
   @media (max-width:640px){.row .note{margin-left:0;text-align:left;width:100%}}
   .pages{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.6rem}
+  .pages.three{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:820px){.pages.three{grid-template-columns:1fr}}
   @media (max-width:820px){.pages{grid-template-columns:repeat(2,1fr)}}
   .pages figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:.5rem;box-shadow:0 10px 28px rgba(80,64,20,.08)}
   .pages img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
@@ -174,6 +176,22 @@
   .close .btn.ghost{color:#e8dfc9;border-color:rgba(201,168,106,.55)}
   .close .plate{background:#171410;border-color:rgba(201,168,106,.4);box-shadow:0 18px 44px rgba(0,0,0,.5)}
   .close .plate figcaption{color:#cbbf9f}
+  .value-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.6rem}
+  @media (max-width:820px){.value-strip{grid-template-columns:repeat(2,1fr)}}
+  .value{background:var(--ink);color:var(--cream2);border-radius:14px;padding:1.5rem 1.3rem;border-top:3px solid var(--gold-soft)}
+  .value h3{font-family:var(--cond);font-size:1.6rem;line-height:1.02;margin:0 0 .55rem;text-transform:uppercase;color:#fffdf6}
+  .value p{margin:0;color:#e8dfc9;font-size:.96rem}
+  .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem}
+  @media (max-width:820px){.journey{grid-template-columns:1fr}}
+  .jstep{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1rem;box-shadow:0 10px 28px rgba(80,64,20,.08)}
+  .jstep figure{margin:0 0 1.1rem;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--cream2)}
+  .jstep figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .jstep .no{font-family:var(--mono);color:var(--stamp);font-size:.78rem;letter-spacing:.22em;text-transform:uppercase}
+  .jstep h3{font-family:var(--cond);font-size:1.85rem;line-height:1.02;margin:.6rem 0 .5rem;text-transform:uppercase}
+  .jstep p{margin:0;color:var(--ink-soft)}
+  .jarrow{text-align:center;font-family:var(--mono);color:var(--gold);letter-spacing:.3em;margin-top:1.4rem;font-size:.72rem;text-transform:uppercase}
+  .exclusive{border:1px solid var(--gold);background:rgba(255,253,246,.75);border-radius:14px;padding:1.6rem;margin-top:2.4rem}
+  .exclusive p{margin:0;font-size:1.14rem;color:var(--ink)}
   .close .aeex-foot{font-family:var(--cond);font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#c9a86a;margin:3rem 0 0;font-size:1rem}
 </style>
 </head>
@@ -208,7 +226,7 @@
   <div class="wrap">
     <p class="kicker reveal">The book</p>
     <h2 class="reveal">It&rsquo;s not a concept.<br /><span class="gold">It&rsquo;s here.</span></h2>
-    <p class="reveal">A real book, carried through every room of February fashion week in New York — shows, showrooms, presentations. Holders collect the week page by page. Your brand gets one of those pages.</p>
+    <p class="reveal">An exclusive, limited-edition personalized passport distributed to a curated network of fashion and cultural tastemakers — carried through every room of February fashion week in New York. Holders collect the week page by page. Your brand gets one of those pages.</p>
     <figure class="film reveal">
       <span class="media"><img class="poster" data-asset="film-poster" alt="" aria-hidden="true" /><video data-asset="film" data-poster="film-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="The Passport — opening film"></video></span>
       <figcaption>The Passport · February 2027</figcaption>
@@ -268,6 +286,53 @@
   </div>
 </section>
 
+
+<!-- 4B · CREDIBILITY -->
+<section class="slide" id="credibility">
+  <div class="wrap">
+    <p class="kicker reveal">Credibility · The room is real</p>
+    <h2 class="big reveal">Produced rooms.<br />Curated people.</h2>
+    <p class="lead reveal">Alexander Evans Experience produces fashion shows and cultural experiences for designers in New York, L.A., and Copenhagen. The Passport puts your brand inside that room — alongside celebrities, influencers, buyers, stylists, and tastemakers — with the book itself as proof in every hand.</p>
+    <div class="pages three">
+      <figure class="reveal"><img data-asset="hero" alt="The Alexander Evans Experience Passport book and bearer pages" loading="lazy" /><figcaption>Actual passport imagery</figcaption></figure>
+      <figure class="reveal"><img data-asset="stamp-photo" alt="Branded stamp pages with QR code and physical stamp" loading="lazy" /><figcaption>Branded pages · Stamps · QR</figcaption></figure>
+      <figure class="reveal"><img data-asset="traffic-photo" alt="Packed in-store event crowd" loading="lazy" /><figcaption>The crowd walks in</figcaption></figure>
+    </div>
+    <figure class="plate reveal"><span class="media"><img class="poster" data-asset="bg-how-poster" alt="" aria-hidden="true" loading="lazy" /><video data-asset="bg-how" data-poster="bg-how-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></span><figcaption>Previous show footage · Inside the show</figcaption></figure>
+    <div class="exclusive reveal"><p><strong>Quality over circulation.</strong> An exclusive, limited-edition personalized passport distributed to a curated network of fashion and cultural tastemakers — the value is who carries it, and where it takes them.</p></div>
+  </div>
+</section>
+
+<!-- 4C · CUSTOMER JOURNEY -->
+<section class="slide" id="journey">
+  <div class="wrap">
+    <p class="kicker reveal">The customer journey</p>
+    <h2 class="big reveal">From the runway<br />to your register.</h2>
+    <p class="lead reveal">Every stamp is a visit. Every scan is a signal. The journey is designed to move holders — physically — into participating establishments.</p>
+    <div class="journey">
+      <div class="jstep reveal">
+        <figure><img data-asset="traffic-photo" alt="Holders arriving at a participating establishment" loading="lazy" /></figure>
+        <div class="no">Step 01 · Visit</div>
+        <h3>Walk through your doors</h3>
+        <p>Holders visit participating establishments during the week — your location becomes a destination on their map.</p>
+      </div>
+      <div class="jstep reveal">
+        <figure><img data-asset="stamp-photo" alt="Collecting a branded stamp in the passport" loading="lazy" /></figure>
+        <div class="no">Step 02 · Collect</div>
+        <h3>Collect your stamp</h3>
+        <p>Your branded page is stamped in person, and your customized QR opens the next step — your store, your drop, your list.</p>
+      </div>
+      <div class="jstep reveal">
+        <figure><img data-asset="hero" alt="The personalized passport, kept and carried" loading="lazy" /></figure>
+        <div class="no">Step 03 · Unlock</div>
+        <h3>Unlock exclusive benefits</h3>
+        <p>Stamps unlock partner benefits and privileges — a reason to return, engage again, and become a customer, not just a visitor.</p>
+      </div>
+    </div>
+    <p class="jarrow reveal">Visit → Stamp → Scan → Return</p>
+  </div>
+</section>
+
 <!-- 5 · THE CONCEPT -->
 <section class="slide" id="concept">
   <div class="wrap">
@@ -276,6 +341,7 @@
         <p class="kicker reveal">The concept</p>
         <h2 class="big reveal">More than sponsorship.<br />A destination.</h2>
         <p class="lead reveal">The Passport is an experiential marketing platform connecting fashion, music, hospitality, retail, and culture. Fashion Week is the launch — the vision extends far beyond it.</p>
+        <p class="lead reveal">An exclusive, limited-edition personalized passport distributed to a curated network of fashion and cultural tastemakers.</p>
         <p class="lead reveal">Not logo placement. A direct connection between your brand and the consumer, made through a physical experience they carry in their hand.</p>
         <div class="worlds reveal" aria-label="Worlds the Passport connects">
           <span>Fashion</span><span>Music</span><span>Hospitality</span><span>Retail</span><span>Culture</span>
@@ -292,7 +358,13 @@
   <div class="wrap">
     <p class="kicker reveal">Why partner with us?</p>
     <h2 class="big reveal">The return<br />is foot traffic.</h2>
-    <p class="lead reveal">Every page in the book is a reason to move — from the runway to your counter, your table, your floor.</p>
+    <p class="lead reveal">Every page in the book is a reason to move — from the runway to your counter, your table, your floor. This is commercial value, not advertising: real people, real visits, measurable engagement.</p>
+    <div class="value-strip">
+      <div class="value reveal"><h3>Customer acquisition</h3><p>First visits built into the experience — new customers through your doors.</p></div>
+      <div class="value reveal"><h3>Physical foot traffic</h3><p>The stamp only happens in person. Your establishment is the destination.</p></div>
+      <div class="value reveal"><h3>Brand exposure</h3><p>Your page, stamp, and story carried through every room of the week — and kept after it.</p></div>
+      <div class="value reveal"><h3>Measurable engagement</h3><p>Customized QR codes turn visits into scans and interactions you can actually see.</p></div>
+    </div>
     <div class="benefits">
       <div class="benefit wide reveal">
         <div class="no">01</div>
@@ -382,8 +454,8 @@
 <section class="slide longterm" id="longterm">
   <div class="wrap">
     <p class="kicker reveal">Long-term value</p>
-    <h2 class="big reveal">Fashion Week is<br />the launch.</h2>
-    <p class="lead reveal">The relationship doesn&rsquo;t end when the runway lights go down. Continued consumer engagement through year-round membership privileges and future AEEX activations keeps your brand in their hands — and keeps giving them reasons to return to your doors.</p>
+    <h2 class="big reveal">Fashion Week is the launch —<br />not the expiration.</h2>
+    <p class="lead reveal">The experience doesn&rsquo;t expire when the runway lights go down. The goal is continued engagement throughout the year — and the relationship doesn&rsquo;t end with the week. Continued consumer engagement through year-round membership privileges and future AEEX activations keeps your brand in their hands — and keeps giving them reasons to return to your doors.</p>
     <div class="horizon">
       <div class="benefit reveal">
         <div class="no">Launch</div>
@@ -452,9 +524,9 @@
   </div>
 </footer>
 
-<script src="/decks/passport/assets/a0-cream3.js?v=cream5"></script>
-<script src="/decks/passport/assets/a1-cream3.js?v=cream5"></script>
-<script src="/decks/passport/assets/a2-cream3.js?v=cream5"></script>
+<script src="/decks/passport/assets/a0-cream3.js?v=cream6"></script>
+<script src="/decks/passport/assets/a1-cream3.js?v=cream6"></script>
+<script src="/decks/passport/assets/a2-cream3.js?v=cream6"></script>
 <script>
   (function () {
     var assets = window.AEEX_ASSETS || {};
