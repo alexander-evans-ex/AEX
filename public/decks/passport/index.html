@@ -123,8 +123,8 @@
   .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--cream2);font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:1.05rem;padding:.9rem 1.6rem;border:1px solid var(--ink);border-radius:999px;text-decoration:none}
   .btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold)}
   .btn:hover{background:var(--gold);border-color:var(--gold);color:#fffdf6}
-  footer{border-top:1px solid var(--line);padding:2rem 0 3rem;text-align:center;color:var(--ink-soft);font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(255,253,246,.55)}
-  footer a{color:var(--gold);text-decoration:none}
+  footer{border-top:1px solid rgba(201,168,106,.35);padding:2rem 0 3rem;text-align:center;color:#cbbf9f;font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;background:#070605}
+  footer a{color:#c9a86a;text-decoration:none}
   /* concept / why partner / partnership / long-term */
   .lead{max-width:760px;color:var(--ink-soft);font-size:1.18rem;margin:1.8rem 0 0}
   .keyline{font-family:var(--cond);font-weight:700;text-transform:uppercase;line-height:1.02;font-size:clamp(2.2rem,6.5vw,4.4rem);max-width:980px;margin:2.6rem 0 0}
@@ -161,6 +161,20 @@
   .longterm .lead{margin-left:auto;margin-right:auto}
   .horizon{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.6rem;text-align:left}
   @media (max-width:820px){.horizon{grid-template-columns:1fr}}
+  /* closing: black-and-gold book cover (Eddy's screenshot) */
+  .close{background:radial-gradient(circle at 50% 0%,#2a2517 0%,#12100b 46%,#070605 100%);color:#f3ead6;border-top:2px solid var(--gold-soft)}
+  .close .kicker{color:#d8c690;letter-spacing:.34em}
+  .close h2{color:#fffdf6;font-size:clamp(2.9rem,9.5vw,6.2rem);letter-spacing:.01em}
+  .close h2 .goldline{color:#c9a86a}
+  .close .rule{width:min(680px,86vw);height:1px;background:linear-gradient(90deg,transparent,#c9a86a,transparent);margin:2.6rem auto}
+  .close p{color:#e8dfc9;font-size:1.18rem;max-width:680px}
+  .close p.soft{color:#cbbf9f;font-size:1.05rem}
+  .close .btn.partner{background:transparent;color:#d8c690;border:1.5px solid #c9a86a;border-radius:10px;padding:1.15rem 2.2rem;font-size:1.2rem;letter-spacing:.14em}
+  .close .btn.partner:hover{background:#c9a86a;color:#12100b;border-color:#c9a86a}
+  .close .btn.ghost{color:#e8dfc9;border-color:rgba(201,168,106,.55)}
+  .close .plate{background:#171410;border-color:rgba(201,168,106,.4);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .close .plate figcaption{color:#cbbf9f}
+  .close .aeex-foot{font-family:var(--cond);font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#c9a86a;margin:3rem 0 0;font-size:1rem}
 </style>
 </head>
 <body>
@@ -417,14 +431,18 @@
 <!-- 10 · CLOSE -->
 <section class="slide close" id="contact">
   <div class="wrap">
-    <p class="kicker reveal">Alexander Evans Experience</p>
-    <h2 class="reveal">Don&rsquo;t just sponsor<br />the experience.<br /><span class="gold" style="color:var(--gold)">Become a destination.</span></h2>
-    <p class="reveal">February 11–15, 2027 — the book is already here. The only question is whether your page is in it, and whether the room walks through your doors.</p>
+    <p class="kicker reveal">Become a Founding Partner</p>
+    <h2 class="reveal">Don&rsquo;t just sponsor<br />the experience.<br /><span class="goldline">Become a<br />destination.</span></h2>
+    <div class="rule reveal" aria-hidden="true"></div>
+    <p class="reveal">Drive discovery. Generate foot traffic. Build meaningful consumer relationships.</p>
+    <p class="soft reveal">Traditional sponsorship puts a logo on a wall. A destination in the cultural network puts people through your doors — February 11–15, 2027, and beyond.</p>
+    <p class="soft reveal">Join a curated network of brands shaping how New York experiences fashion, commerce and culture.</p>
     <div class="cta reveal">
-      <a class="btn" href="mailto:alexanderevansco@gmail.com?subject=Claim%20our%20AEEX%20Passport%20page%20-%20February%202027&amp;body=We%27d%20like%20to%20claim%20our%20page%20in%20the%20AEEX%20Passport%20for%20February%2011%E2%80%9315%2C%202027.">Claim your page</a>
-      <a class="btn ghost" href="mailto:eddie.pyram@gmail.com?subject=AEEX%20Passport%20-%20February%202027">Email Eddy</a>
+      <a class="btn partner" href="mailto:alexanderevansco@gmail.com?subject=Passport%20Partnership%20Inquiry&amp;body=Brand%3A%0AContact%20name%3A%0AEmail%20%2F%20phone%3A%0AWe%27re%20interested%20in%3A%20(Destination%20Partner%20%2F%20Experience%20Partner%20%2F%20Founding%20Partner%20%2F%20%C3%A0%20la%20carte)%0A">Become a Passport Partner</a>
+      <a class="btn ghost" href="mailto:eddie.pyram@gmail.com?subject=Passport%20Partnership%20Inquiry">Email Eddy</a>
     </div>
     <figure class="plate reveal"><span class="media"><img class="poster" data-asset="bg-close-poster" alt="" aria-hidden="true" loading="lazy" /><video data-asset="bg-close" data-poster="bg-close-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></span><figcaption>The final walk · February 2027</figcaption></figure>
+    <p class="aeex-foot reveal">The Alexander Evans Experience</p>
   </div>
 </section>
 
@@ -434,9 +452,9 @@
   </div>
 </footer>
 
-<script src="/decks/passport/assets/a0-cream3.js?v=cream4"></script>
-<script src="/decks/passport/assets/a1-cream3.js?v=cream4"></script>
-<script src="/decks/passport/assets/a2-cream3.js?v=cream4"></script>
+<script src="/decks/passport/assets/a0-cream3.js?v=cream5"></script>
+<script src="/decks/passport/assets/a1-cream3.js?v=cream5"></script>
+<script src="/decks/passport/assets/a2-cream3.js?v=cream5"></script>
 <script>
   (function () {
     var assets = window.AEEX_ASSETS || {};
