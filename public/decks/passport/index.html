@@ -121,6 +121,30 @@
   .btn:hover{background:var(--gold-soft);color:#0a0a09}
   footer{border-top:1px solid var(--line);padding:2rem 0 3rem;text-align:center;color:var(--grey-dim);font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
   footer a{color:var(--grey);text-decoration:none}
+
+  /* background visuals */
+  .slide{overflow:hidden}
+  .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .bgshade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,7,7,.72),rgba(7,7,7,.55) 45%,rgba(7,7,7,.82))}
+  .slide .wrap{position:relative;z-index:2}
+  .slide h2,.slide .kicker{text-shadow:0 4px 30px rgba(0,0,0,.8)}
+  .hook p,.close p{color:#e8e2d4;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+  .step,.piece{background:rgba(10,10,9,.58);backdrop-filter:blur(8px);border-color:rgba(245,242,234,.22)}
+  .step p,.piece p{color:#ddd6c6}
+  .stamp{background:rgba(10,10,9,.55);backdrop-filter:blur(8px)}
+  .film{background:rgba(10,10,9,.55);backdrop-filter:blur(8px);border-color:rgba(245,242,234,.22)}
+  .film figcaption{color:#cfc8b6}
+  .sched{border-top-color:rgba(245,242,234,.3)}
+  .row{border-bottom-color:rgba(245,242,234,.3);text-shadow:0 3px 22px rgba(0,0,0,.85)}
+  .row .note{color:#e3ddcd}
+  .pages img{border-color:rgba(245,242,234,.3)}
+  .pages figcaption{color:#f0eadb;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+  .ask .sub{color:#e8e2d4}
+  footer{position:relative;overflow:hidden;border-top-color:rgba(245,242,234,.25);color:#ddd6c6}
+  footer .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  footer .bgshade{background:rgba(7,7,7,.78)}
+  footer .wrap{position:relative;z-index:2}
+  footer a{color:#f0eadb}
 </style>
 </head>
 <body>
@@ -151,6 +175,7 @@
 
 <!-- 2 · HOOK -->
 <section class="slide hook">
+  <video class="bgvid" data-asset="bg-hook" data-poster="bg-hook-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="bgshade"></div>
   <div class="wrap">
     <p class="kicker reveal">The book</p>
     <h2 class="reveal">It&rsquo;s not a concept.<br /><span class="gold">It&rsquo;s here.</span></h2>
@@ -164,6 +189,7 @@
 
 <!-- 3 · HOW IT WORKS -->
 <section class="slide" id="how">
+  <video class="bgvid" data-asset="bg-how" data-poster="bg-how-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="bgshade"></div>
   <div class="wrap">
     <p class="kicker reveal">How it works</p>
     <h2 class="big reveal">One book.<br />Every room that week.</h2>
@@ -189,6 +215,7 @@
 
 <!-- 4 · WHO'S IN + SCHEDULE -->
 <section class="slide" id="week">
+  <video class="bgvid" data-asset="bg-week" data-poster="bg-week-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="bgshade"></div>
   <div class="wrap">
     <p class="kicker reveal">Who&rsquo;s in · February scheduling</p>
     <h2 class="big reveal">The week</h2>
@@ -210,6 +237,7 @@
 
 <!-- 5 · THE ASK -->
 <section class="slide ask" id="piece">
+  <video class="bgvid" data-asset="bg-ask" data-poster="bg-ask-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="bgshade"></div>
   <div class="wrap">
     <p class="kicker reveal">À la carte</p>
     <h2 class="reveal">Your page<br /><span class="gold">goes here.</span></h2>
@@ -233,6 +261,7 @@
 
 <!-- 6 · CLOSE -->
 <section class="slide close" id="contact">
+  <video class="bgvid" data-asset="bg-close" data-poster="bg-close-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><div class="bgshade"></div>
   <div class="wrap">
     <p class="kicker reveal">Alexander Evans Experience</p>
     <h2 class="reveal">Get your page<br />in the book.</h2>
@@ -245,18 +274,23 @@
 </section>
 
 <footer>
+  <img class="bgimg" data-asset="hero" alt="" aria-hidden="true" /><div class="bgshade"></div>
   <div class="wrap">
     Alexander Evans Experience · <a href="https://www.alexanderevansexp.com">alexanderevansexp.com</a> · February 11–15, 2027 · New York
   </div>
 </footer>
 
 <script src="/decks/passport/assets/a0.js"></script>
+<script src="/decks/passport/assets/a1.js"></script>
+<script src="/decks/passport/assets/a2.js"></script>
 <script>
   (function () {
     var assets = window.AEEX_ASSETS || {};
     document.querySelectorAll("[data-asset]").forEach(function (el) {
       var key = el.getAttribute("data-asset");
       if (assets[key]) el.src = assets[key];
+      var poster = el.getAttribute("data-poster");
+      if (poster && assets[poster]) el.poster = assets[poster];
     });
     var bar = document.getElementById("progress");
     function onScroll() {
@@ -272,16 +306,17 @@
       });
     }, { threshold: 0.18 });
     document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { io.observe(el); });
-    var vid = document.querySelector("video[data-asset]");
-    if (vid) {
-      var vio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { vid.play().catch(function () {}); }
-          else { vid.pause(); }
-        });
-      }, { threshold: 0.35 });
-      vio.observe(vid);
-    }
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !reduced) { e.target.play().catch(function () {}); }
+        else { e.target.pause(); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll("video[data-asset]").forEach(function (v) {
+      if (reduced) { v.removeAttribute("autoplay"); v.pause(); }
+      vio.observe(v);
+    });
   })();
 </script>
 </body>
