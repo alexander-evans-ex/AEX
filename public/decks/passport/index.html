@@ -65,14 +65,18 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
   /* framed plates on cream */
   .plate{margin:2.6rem auto 0;width:min(880px,100%);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:.65rem;box-shadow:0 18px 44px rgba(80,64,20,.14)}
-  .plate video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:#e9dfc9}
+  .plate .media{position:relative;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#e9dfc9}
+  .media img.poster,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .media video{opacity:0;transition:opacity .7s ease}
+  .media video.playing{opacity:1}
+  @media (prefers-reduced-motion:reduce){.media video{transition:none}}
   .plate figcaption{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);padding:.7rem .4rem .25rem;text-align:center}
   .hook{text-align:center}
   .hook h2{font-size:clamp(2.8rem,9vw,6.5rem)}
   .hook h2 .gold,.ask h2 .gold{color:var(--gold)}
   .hook p{max-width:640px;margin:1.8rem auto 0;color:var(--ink-soft);font-size:1.12rem}
   .film{margin:2.2rem auto 0;width:min(360px,86vw);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);padding:.65rem;box-shadow:0 18px 44px rgba(80,64,20,.14)}
-  .film video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover;border-radius:9px;background:#e9dfc9}
+  .film .media{position:relative;aspect-ratio:9/16;border-radius:9px;overflow:hidden;background:#e9dfc9}
   .film figcaption{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);padding:.7rem .4rem .25rem;text-align:center}
   h2.big{font-size:clamp(2.6rem,8vw,5.2rem)}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
@@ -151,10 +155,10 @@
     <h2 class="reveal">It&rsquo;s not a concept.<br /><span class="gold">It&rsquo;s here.</span></h2>
     <p class="reveal">A real book, carried through every room of February fashion week in New York — shows, showrooms, presentations. Holders collect the week page by page. Your brand gets one of those pages.</p>
     <figure class="film reveal">
-      <video data-asset="film" autoplay muted loop playsinline preload="metadata" aria-label="The Passport — opening film"></video>
+      <span class="media"><img class="poster" data-asset="film-poster" alt="" aria-hidden="true" /><video data-asset="film" data-poster="film-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-label="The Passport — opening film"></video></span>
       <figcaption>The Passport · February 2027</figcaption>
     </figure>
-    <figure class="plate reveal"><video data-asset="bg-hook" data-poster="bg-hook-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><figcaption>The room · February 2027</figcaption></figure>
+    <figure class="plate reveal"><span class="media"><img class="poster" data-asset="bg-hook-poster" alt="" aria-hidden="true" loading="lazy" /><video data-asset="bg-hook" data-poster="bg-hook-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></span><figcaption>The runway · February 2027</figcaption></figure>
   </div>
 </section>
 
@@ -181,7 +185,7 @@
       </div>
     </div>
   
-    <figure class="plate reveal"><video data-asset="bg-how" data-poster="bg-how-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><figcaption>Holders walk in</figcaption></figure>
+    <figure class="plate reveal"><span class="media"><img class="poster" data-asset="bg-how-poster" alt="" aria-hidden="true" loading="lazy" /><video data-asset="bg-how" data-poster="bg-how-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></span><figcaption>Inside the show · February 2027</figcaption></figure>
   </div>
 </section>
 
@@ -203,7 +207,7 @@
       <figure class="reveal"><img data-asset="kenn" alt="Kennceptual passport page" loading="lazy" /><figcaption>Kennceptual</figcaption></figure>
       <figure class="reveal"><img data-asset="daniel" alt="Daniel's Leather passport page" loading="lazy" /><figcaption>Daniel&rsquo;s Leather</figcaption></figure>
     </div>
-    <figure class="plate reveal"><video data-asset="bg-week" data-poster="bg-week-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><figcaption>The week, page by page</figcaption></figure>
+    <figure class="plate reveal"><span class="media"><img class="poster" data-asset="bg-week-poster" alt="" aria-hidden="true" loading="lazy" /><video data-asset="bg-week" data-poster="bg-week-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></span><figcaption>Front row · February 2027</figcaption></figure>
   </div>
 </section>
 
@@ -227,7 +231,7 @@
       <div class="piece reveal"><h3>Presentation placement</h3><p>Inside the AEEX Special Presentation closing the week in Brooklyn.</p></div>
       <div class="piece reveal"><h3>Your idea</h3><p>À la carte means à la carte. Bring the piece you want — we&rsquo;ll build it into the week.</p></div>
     </div>
-    <figure class="plate reveal"><video data-asset="bg-ask" data-poster="bg-ask-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><figcaption>Your piece, in the room</figcaption></figure>
+    <figure class="plate reveal"><span class="media"><img class="poster" data-asset="bg-ask-poster" alt="" aria-hidden="true" loading="lazy" /><video data-asset="bg-ask" data-poster="bg-ask-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></span><figcaption>On the runway · February 2027</figcaption></figure>
   </div>
 </section>
 
@@ -241,7 +245,7 @@
       <a class="btn" href="mailto:alexanderevansco@gmail.com?subject=Claim%20our%20AEEX%20Passport%20page%20-%20February%202027&amp;body=We%27d%20like%20to%20claim%20our%20page%20in%20the%20AEEX%20Passport%20for%20February%2011%E2%80%9315%2C%202027.">Claim your page</a>
       <a class="btn ghost" href="mailto:eddie.pyram@gmail.com?subject=AEEX%20Passport%20-%20February%202027">Email Eddy</a>
     </div>
-    <figure class="plate reveal"><video data-asset="bg-close" data-poster="bg-close-poster" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><figcaption>Alexander Evans Experience</figcaption></figure>
+    <figure class="plate reveal"><span class="media"><img class="poster" data-asset="bg-close-poster" alt="" aria-hidden="true" loading="lazy" /><video data-asset="bg-close" data-poster="bg-close-poster" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></span><figcaption>The final walk · February 2027</figcaption></figure>
   </div>
 </section>
 
@@ -251,17 +255,35 @@
   </div>
 </footer>
 
-<script src="/decks/passport/assets/a0-cream1.js?v=cream1"></script>
-<script src="/decks/passport/assets/a1-cream1.js?v=cream1"></script>
-<script src="/decks/passport/assets/a2-cream1.js?v=cream1"></script>
+<script src="/decks/passport/assets/a0-cream2.js?v=cream2"></script>
+<script src="/decks/passport/assets/a1-cream2.js?v=cream2"></script>
+<script src="/decks/passport/assets/a2-cream2.js?v=cream2"></script>
 <script>
   (function () {
     var assets = window.AEEX_ASSETS || {};
+    function blobUrl(dataUri) {
+      // Android Chrome can refuse/slow-decode large data-URI videos; Blob URLs play reliably.
+      try {
+        var parts = dataUri.split(",");
+        var mime = (parts[0].match(/:(.*?);/) || [])[1] || "video/mp4";
+        var bin = atob(parts[1]);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return URL.createObjectURL(new Blob([bytes], { type: mime }));
+      } catch (e) { return dataUri; }
+    }
     document.querySelectorAll("[data-asset]").forEach(function (el) {
       var key = el.getAttribute("data-asset");
-      if (assets[key]) el.src = assets[key];
-      var poster = el.getAttribute("data-poster");
-      if (poster && assets[poster]) el.poster = assets[poster];
+      if (!assets[key]) return;
+      if (el.tagName === "VIDEO") {
+        el.muted = true;
+        el.setAttribute("muted", "");
+        var poster = el.getAttribute("data-poster");
+        if (poster && assets[poster]) el.poster = assets[poster];
+        el.src = blobUrl(assets[key]);
+      } else {
+        el.src = assets[key];
+      }
     });
     var bar = document.getElementById("progress");
     function onScroll() {
@@ -283,8 +305,10 @@
         if (e.isIntersecting && !reduced) { e.target.play().catch(function () {}); }
         else { e.target.pause(); }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.05, rootMargin: "240px 0px" });
     document.querySelectorAll("video[data-asset]").forEach(function (v) {
+      v.addEventListener("playing", function () { v.classList.add("playing"); });
+      v.addEventListener("error", function () { v.classList.remove("playing"); }, true);
       if (reduced) { v.removeAttribute("autoplay"); v.pause(); }
       vio.observe(v);
     });
