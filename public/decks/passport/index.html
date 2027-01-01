@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="The Alexander Evans Experience Passport — February 11–15, 2027, New York. It's not a concept. It's here. Your page. Your stamp. Your QR. Pick your piece." />
+<link rel="icon" href="data:," />
+<title>The Passport — Alexander Evans Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --black:#070707; --ink:#0d0d0c; --panel:#121210;
+    --line:#2a2a26; --gold:#c9a227; --gold-soft:#e3c766;
+    --white:#f5f2ea; --grey:#a9a499; --grey-dim:#7d7a72;
+    --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+    --body:'Barlow','Helvetica Neue',Arial,sans-serif;
+    --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--black);color:var(--white);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:var(--gold-soft)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);width:0;z-index:60}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,7,7,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1240px;margin:0 auto;padding:.55rem 1.1rem;display:flex;align-items:center;gap:1rem}
+  .brand{font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:1.02rem;color:var(--white);text-decoration:none;white-space:nowrap}
+  .brand em{font-style:normal;color:var(--gold)}
+  .topnav{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+  .topnav a{color:var(--grey);text-decoration:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem .5rem}
+  .topnav a:hover{color:var(--gold-soft)}
+  @media (max-width:640px){.topnav a:nth-child(-n+2){display:none}}
+
+  section{position:relative}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 1.1rem}
+  .slide{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:6rem 0 4rem}
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 1.1rem}
+  h1,h2{font-family:var(--cond);font-weight:700;line-height:.95;margin:0;text-transform:uppercase}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* cover */
+  .cover{padding:0;overflow:hidden}
+  .cover-media{position:absolute;inset:0}
+  .cover-media img{width:100%;height:100%;object-fit:cover;object-position:center 38%;animation:pushin 22s ease-out forwards}
+  @keyframes pushin{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+  @media (prefers-reduced-motion:reduce){.cover-media img{animation:none}}
+  .cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,7,.55),rgba(7,7,7,.05) 38%,rgba(7,7,7,.28) 62%,rgba(7,7,7,.94))}
+  .cover-in{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:6rem 0 3.2rem}
+  .cover .kicker{text-align:center}
+  .cover h1{font-size:clamp(4.2rem,15vw,11rem);text-align:center;letter-spacing:.01em;text-shadow:0 6px 40px rgba(0,0,0,.65)}
+  .cover .date{text-align:center;font-family:var(--mono);font-size:clamp(.8rem,2.6vw,1rem);letter-spacing:.3em;text-transform:uppercase;color:var(--white);margin:1.4rem 0 0}
+  .scrollcue{text-align:center;margin-top:2.6rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--grey)}
+  .scrollcue span{display:inline-block;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* hook */
+  .hook{text-align:center}
+  .hook h2{font-size:clamp(2.8rem,9vw,6.5rem)}
+  .hook h2 .gold{color:var(--gold)}
+  .hook p{max-width:640px;margin:1.8rem auto 0;color:var(--grey);font-size:1.12rem}
+  .film{margin:3rem auto 0;width:min(360px,86vw);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .film video{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}
+  .film figcaption{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-dim);padding:.7rem .9rem;text-align:center}
+
+  /* how it works */
+  h2.big{font-size:clamp(2.6rem,8vw,5.2rem)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.8rem}
+  @media (max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.4rem}
+  .step .no{font-family:var(--mono);color:var(--gold);font-size:.8rem;letter-spacing:.2em}
+  .step h3{font-family:var(--cond);font-size:1.9rem;line-height:1.05;margin:.7rem 0 .6rem;text-transform:uppercase}
+  .step p{margin:0;color:var(--grey)}
+
+  /* schedule */
+  .sched{margin-top:2.6rem;border-top:1px solid var(--line)}
+  .row{display:flex;align-items:baseline;gap:1.2rem;padding:1.25rem .2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .row .day{font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;color:var(--gold-soft);text-transform:uppercase;min-width:118px}
+  .row .show{font-family:var(--cond);font-weight:700;font-size:clamp(1.7rem,5vw,2.6rem);text-transform:uppercase;line-height:1}
+  .row .note{color:var(--grey-dim);font-size:.95rem;margin-left:auto;text-align:right}
+  @media (max-width:640px){.row .note{margin-left:0;text-align:left;width:100%}}
+  .pages{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.8rem}
+  @media (max-width:820px){.pages{grid-template-columns:repeat(2,1fr)}}
+  .pages figure{margin:0}
+  .pages img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .pages figcaption{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);padding:.6rem .1rem 0;text-align:center}
+
+  /* ask */
+  .ask{text-align:center}
+  .ask h2{font-size:clamp(3rem,11vw,7.5rem)}
+  .ask h2 .gold{color:var(--gold)}
+  .ask .sub{font-family:var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--grey);margin:1.6rem 0 0;font-size:.85rem}
+  .stamp{margin:3rem auto 0;width:min(340px,86vw);aspect-ratio:3/4;border:1px dashed var(--gold);border-radius:12px;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;padding:1.5rem;transform:rotate(-2deg)}
+  .stamp .ae{font-family:var(--cond);font-weight:700;font-size:3rem;color:var(--gold);line-height:1}
+  .stamp .yb{font-family:var(--cond);font-weight:700;font-size:2.2rem;letter-spacing:.06em;text-transform:uppercase}
+  .stamp .qr{width:74px;height:74px;border:2px solid var(--white);display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px}
+  .stamp .qr i{background:var(--white)}
+  .stamp .qr i:nth-child(2),.stamp .qr i:nth-child(4),.stamp .qr i:nth-child(8){background:transparent}
+  .stamp .cap{font-family:var(--mono);font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--grey-dim)}
+  .pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;text-align:left}
+  @media (max-width:820px){.pieces{grid-template-columns:1fr}}
+  .piece{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+  .piece h3{font-family:var(--cond);font-size:1.55rem;margin:0 0 .5rem;text-transform:uppercase}
+  .piece p{margin:0;color:var(--grey);font-size:.98rem}
+
+  /* close */
+  .close{text-align:center}
+  .close h2{font-size:clamp(2.6rem,8vw,5rem)}
+  .close p{color:var(--grey);max-width:560px;margin:1.6rem auto 0}
+  .cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.6rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#0a0a09;font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:1.05rem;padding:.9rem 1.6rem;border:1px solid var(--gold);border-radius:999px;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--white);border-color:var(--line)}
+  .btn:hover{background:var(--gold-soft);color:#0a0a09}
+  footer{border-top:1px solid var(--line);padding:2rem 0 3rem;text-align:center;color:var(--grey-dim);font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+  footer a{color:var(--grey);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">ALEXANDER EVANS <em>EXPERIENCE</em></a>
+    <nav class="topnav">
+      <a href="#how">How it works</a>
+      <a href="#week">The week</a>
+      <a href="#piece">Pick your piece</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 1 · COVER -->
+<section class="cover" id="top">
+  <div class="cover-media"><img data-asset="hero" alt="The Alexander Evans Experience Passport — black book with bearer pages" /></div>
+  <div class="cover-shade"></div>
+  <div class="wrap cover-in">
+    <p class="kicker reveal in">Alexander Evans Experience</p>
+    <h1 class="reveal in">The<br />Passport</h1>
+    <p class="date reveal in">February 11–15, 2027 · New York</p>
+    <p class="scrollcue"><span>Scroll ↓</span></p>
+  </div>
+</section>
+
+<!-- 2 · HOOK -->
+<section class="slide hook">
+  <div class="wrap">
+    <p class="kicker reveal">The book</p>
+    <h2 class="reveal">It&rsquo;s not a concept.<br /><span class="gold">It&rsquo;s here.</span></h2>
+    <p class="reveal">A real book, carried through every room of February fashion week in New York — shows, showrooms, presentations. Holders collect the week page by page. Your brand gets one of those pages.</p>
+    <figure class="film reveal">
+      <video data-asset="film" autoplay muted loop playsinline preload="metadata" aria-label="The Passport — opening film"></video>
+      <figcaption>The Passport · February 2027</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3 · HOW IT WORKS -->
+<section class="slide" id="how">
+  <div class="wrap">
+    <p class="kicker reveal">How it works</p>
+    <h2 class="big reveal">One book.<br />Every room that week.</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="no">01</div>
+        <h3>Your page</h3>
+        <p>Your brand sits inside the book alongside the designers — a full page, designed with you, carried everywhere the week goes.</p>
+      </div>
+      <div class="step reveal">
+        <div class="no">02</div>
+        <h3>Your stamp. Your QR.</h3>
+        <p>Holders come to you to get stamped. The QR on your page sends them wherever you want them next — your store, your drop, your list.</p>
+      </div>
+      <div class="step reveal">
+        <div class="no">03</div>
+        <h3>You get the traffic</h3>
+        <p>Holders walk in. Buyers, press, influencers, stylists — the room Alexander Evans Experience produces, delivered to your door.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · WHO'S IN + SCHEDULE -->
+<section class="slide" id="week">
+  <div class="wrap">
+    <p class="kicker reveal">Who&rsquo;s in · February scheduling</p>
+    <h2 class="big reveal">The week</h2>
+    <div class="sched">
+      <div class="row reveal"><span class="day">Thu · 2/11</span><span class="show">Palm Angels × JBL</span><span class="note">Opening night · JBL SoHo</span></div>
+      <div class="row reveal"><span class="day">Fri · 2/12</span><span class="show">Romeo Hunte</span><span class="note">Runway</span></div>
+      <div class="row reveal"><span class="day">Sat · 2/13</span><span class="show">Kennceptual</span><span class="note">First NYFW show</span></div>
+      <div class="row reveal"><span class="day">Sun · 2/14</span><span class="show">Daniel&rsquo;s Leather</span><span class="note">AYNILAL · Closing runway</span></div>
+      <div class="row reveal"><span class="day">Mon · 2/15</span><span class="show">AEEX Special Presentation</span><span class="note">The Ivory on Park · Brooklyn</span></div>
+    </div>
+    <div class="pages">
+      <figure class="reveal"><img data-asset="palm" alt="Palm Angels × JBL passport page" loading="lazy" /><figcaption>Palm Angels × JBL</figcaption></figure>
+      <figure class="reveal"><img data-asset="romeo" alt="Romeo Hunte passport page" loading="lazy" /><figcaption>Romeo Hunte</figcaption></figure>
+      <figure class="reveal"><img data-asset="kenn" alt="Kennceptual passport page" loading="lazy" /><figcaption>Kennceptual</figcaption></figure>
+      <figure class="reveal"><img data-asset="daniel" alt="Daniel's Leather passport page" loading="lazy" /><figcaption>Daniel&rsquo;s Leather</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · THE ASK -->
+<section class="slide ask" id="piece">
+  <div class="wrap">
+    <p class="kicker reveal">À la carte</p>
+    <h2 class="reveal">Your page<br /><span class="gold">goes here.</span></h2>
+    <p class="sub reveal">Pick your piece.</p>
+    <div class="stamp reveal" aria-label="Sample passport page for your brand">
+      <div class="ae">Æ</div>
+      <div class="yb">Your Brand</div>
+      <div class="qr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cap">Stamp here · Scan here</div>
+    </div>
+    <div class="pieces">
+      <div class="piece reveal"><h3>Stamp page</h3><p>Your page and QR inside the book. Holders visit you to collect your stamp during the week.</p></div>
+      <div class="piece reveal"><h3>Gift bag</h3><p>Your product in holders&rsquo; hands — backstage, front row, and the rooms in between.</p></div>
+      <div class="piece reveal"><h3>Backstage</h3><p>Beauty, grooming, and care where the show is made — seen by every camera that comes through.</p></div>
+      <div class="piece reveal"><h3>Showroom</h3><p>A place inside the week&rsquo;s showroom days, in front of buyers, stylists, and press.</p></div>
+      <div class="piece reveal"><h3>Presentation placement</h3><p>Inside the AEEX Special Presentation closing the week in Brooklyn.</p></div>
+      <div class="piece reveal"><h3>Your idea</h3><p>À la carte means à la carte. Bring the piece you want — we&rsquo;ll build it into the week.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · CLOSE -->
+<section class="slide close" id="contact">
+  <div class="wrap">
+    <p class="kicker reveal">Alexander Evans Experience</p>
+    <h2 class="reveal">Get your page<br />in the book.</h2>
+    <p class="reveal">Fashion shows and cultural experiences for designers in New York, L.A., and Copenhagen. February 11–15, 2027 — the book is already here. The only question is whether your page is in it.</p>
+    <div class="cta reveal">
+      <a class="btn" href="mailto:alexanderevansco@gmail.com?subject=Claim%20our%20AEEX%20Passport%20page%20-%20February%202027&amp;body=We%27d%20like%20to%20claim%20our%20page%20in%20the%20AEEX%20Passport%20for%20February%2011%E2%80%9315%2C%202027.">Claim your page</a>
+      <a class="btn ghost" href="mailto:eddie.pyram@gmail.com?subject=AEEX%20Passport%20-%20February%202027">Email Eddy</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Alexander Evans Experience · <a href="https://www.alexanderevansexp.com">alexanderevansexp.com</a> · February 11–15, 2027 · New York
+  </div>
+</footer>
+
+<script src="/decks/passport/assets/a0.js"></script>
+<script>
+  (function () {
+    var assets = window.AEEX_ASSETS || {};
+    document.querySelectorAll("[data-asset]").forEach(function (el) {
+      var key = el.getAttribute("data-asset");
+      if (assets[key]) el.src = assets[key];
+    });
+    var bar = document.getElementById("progress");
+    function onScroll() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    }
+    document.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll(".reveal:not(.in)").forEach(function (el) { io.observe(el); });
+    var vid = document.querySelector("video[data-asset]");
+    if (vid) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { vid.play().catch(function () {}); }
+          else { vid.pause(); }
+        });
+      }, { threshold: 0.35 });
+      vio.observe(vid);
+    }
+  })();
+</script>
+</body>
+</html>
