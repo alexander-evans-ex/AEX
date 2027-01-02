@@ -79,17 +79,18 @@
   .film .media{position:relative;aspect-ratio:9/16;border-radius:9px;overflow:hidden;background:#e9dfc9}
   .film figcaption{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);padding:.7rem .4rem .25rem;text-align:center}
   h2.big{font-size:clamp(2.6rem,8vw,5.2rem)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;align-items:stretch}
   @media (max-width:820px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.4rem;box-shadow:0 10px 28px rgba(80,64,20,.08)}
-  .step .no{font-family:var(--mono);color:var(--gold);font-size:.8rem;letter-spacing:.2em}
-  .step h3{font-family:var(--cond);font-size:1.9rem;line-height:1.05;margin:.7rem 0 .6rem;text-transform:uppercase}
-  .step p{margin:0;color:var(--ink-soft)}
-  .step figure{margin:1.2rem 0 0;background:var(--cream2);border:1px solid var(--line);border-radius:12px;padding:.5rem}
+  .step{display:flex;flex-direction:column;height:100%;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.6rem 1.4rem;box-shadow:0 10px 28px rgba(80,64,20,.08)}
+  .step .no{font-family:var(--mono);color:var(--gold);font-size:.8rem;line-height:1.4;letter-spacing:.2em}
+  .step h3{font-family:var(--cond);font-size:1.9rem;line-height:1.05;min-height:1.05em;margin:.7rem 0 .6rem;text-transform:uppercase}
+  @media (min-width:821px) and (max-width:1150px){.step h3{min-height:2.1em}}
+  .step p{margin:0 0 1.2rem;color:var(--ink-soft)}
+  .step figure{margin:auto 0 0;width:100%;background:var(--cream2);border:1px solid var(--line);border-radius:12px;padding:.5rem}
   .step figure img{width:100%;border-radius:8px;object-fit:cover}
   .step figure.portrait img{aspect-ratio:3/4;object-position:center 42%}
   .step figure.wide img{aspect-ratio:3/2}
-  .step figcaption{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);padding:.6rem .2rem .2rem;text-align:center}
+  .step figcaption{font-family:var(--mono);font-size:.62rem;line-height:1.4;min-height:1.4em;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding:.6rem .2rem .2rem;text-align:center;white-space:nowrap}
   .sched{margin-top:2.4rem;border-top:2px solid var(--ink)}
   .row{display:flex;align-items:baseline;gap:1.2rem;padding:1.25rem .2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .row .day{font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;min-width:118px}
@@ -257,7 +258,7 @@
         <div class="no">01</div>
         <h3>Your page</h3>
         <p>Your brand sits inside the book alongside the designers — a full page, designed with you, carried everywhere the week goes.</p>
-        <figure class="portrait"><img data-asset="daniel-page" alt="Example passport activation stamp page — Daniel's Leather, New York City" loading="lazy" /><figcaption>Example page · Daniel&rsquo;s Leather</figcaption></figure>
+        <figure class="portrait"><img data-asset="daniel-page" alt="Example passport activation stamp page — Daniel's Leather, New York City" loading="lazy" /><figcaption>Example · Daniel&rsquo;s Leather</figcaption></figure>
       </div>
       <div class="step reveal">
         <div class="no">02</div>
@@ -554,12 +555,12 @@
   </div>
 </footer>
 
-<script src="/decks/passport/assets/a0-cream3.js?v=cream12"></script>
-<script src="/decks/passport/assets/a1-cream3.js?v=cream12"></script>
-<script src="/decks/passport/assets/a2-cream3.js?v=cream12"></script>
-<script src="/decks/passport/assets/a4-cream9.js?v=cream12"></script>
-<script src="/decks/passport/assets/a5-cream10.js?v=cream12"></script>
-<script src="/decks/passport/assets/a6-cream11.js?v=cream12"></script>
+<script src="/decks/passport/assets/a0-cream3.js?v=cream13"></script>
+<script src="/decks/passport/assets/a1-cream3.js?v=cream13"></script>
+<script src="/decks/passport/assets/a2-cream3.js?v=cream13"></script>
+<script src="/decks/passport/assets/a4-cream9.js?v=cream13"></script>
+<script src="/decks/passport/assets/a5-cream10.js?v=cream13"></script>
+<script src="/decks/passport/assets/a6-cream11.js?v=cream13"></script>
 <script>
   (function () {
     var assets = window.AEEX_ASSETS || {};
